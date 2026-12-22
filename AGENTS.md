@@ -19,6 +19,11 @@ scripts/test-guard.sh               # table tests for the guard hook
 ## Rules
 
 - Run `scripts/check.sh` before every push; CI runs the same script.
+- Before a release, load the plugin into a real session and confirm the
+  router loads and the guard blocks (table tests cannot see how Claude Code
+  invokes hooks):
+  `claude -p --plugin-dir plugins/duynhlab --allowedTools Bash "Run: find / -maxdepth 0"`
+  must report the guard's deny reason.
 - A new skill is listed in the platform-mode router, or the check fails.
 - Every guard rule has test rows in `scripts/test-guard.sh` and names the
   safe alternative when it denies.
