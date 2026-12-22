@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.1] - Unreleased
+
+### Changed
+
+- `git-pr` follows Conventional Commits 1.0.0 with the full
+  `@commitlint/config-conventional` type set, marks breaking changes with
+  `!` or a `BREAKING CHANGE:` footer, scopes `pkg` commits by module path,
+  and lists the branch prefixes the shared `pr-checks` accepts.
+
 ## [0.5.0] - Unreleased
 
 ### Added
