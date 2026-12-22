@@ -96,7 +96,7 @@ shape, and say so in the first message.
 
 ## Domain skills
 
-Skills at `../<name>/SKILL.md`. Read the one the task names before acting.
+Skills at `../<name>/SKILL.md`. Read the one the task names before planning or acting.
 
 - **git-pr**: branch names, commit messages, PR titles and bodies, squash
   messages.

@@ -9,6 +9,9 @@ Use when bringing up the Kind cluster, running the Kind E2E audit or verifying a
 5. If the audit includes browser rows, trust the homelab CA in the browser store after bring-up and before running those rows.
 6. Follow homelab `docs/platform/kind-e2e-audit.md` and run `make e2e GATE=kind` (**principle-verify-the-real-thing**).
 7. Record the rows passed and total rows, with evidence for each failure.
+   Gate on functional evidence (data flowing, clean logs, the right images);
+   an alert soak is not a gate on a cluster this short-lived. Note a skipped
+   soak in one line and move on.
 8. Check whether anyone else is using the cluster. If so, ask the owner before running `make down`, which removes both the cluster and the registry (**principle-ask-before-shared-state**). Run it once cleared and confirm the resulting state.
 
 **Traps:**
