@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] - Unreleased
+
+### Added
+
+- `git-pr` and `git-worktrees` domain skills, moved from homelab and made
+  repo-neutral: identity, scopes and the PR template come from each
+  repository's own files, so this public repo carries no addresses.
+- The router lists the domain skills and names the homelab skills that stay
+  in homelab.
+
 ## [0.3.0] - Unreleased
 
 ### Added

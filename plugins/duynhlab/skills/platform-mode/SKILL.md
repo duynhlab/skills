@@ -96,7 +96,16 @@ shape, and say so in the first message.
 
 ## Domain skills
 
-None yet.
+Skills at `../<name>/SKILL.md`. Read the one the task names before acting.
+
+- **git-pr**: branch names, commit messages, PR titles and bodies, squash
+  messages.
+- **git-worktrees**: creating, using and removing worktrees; proving a branch
+  landed before deleting it.
+
+Repository skills stay in their repository: homelab keeps
+`homelab-docs`, `homelab-drawio`, `homelab-proposals` and
+`homelab-troubleshooting` under `.agents/skills/`. Use them when working there.
 
 ## Guard hook
 
