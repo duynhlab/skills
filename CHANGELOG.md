@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0] - Unreleased
+
+### Added
+
+- Go skills: `go-service`, `go-api-contract`, `go-data`, `go-temporal`,
+  `go-testing`, `go-telemetry`, `pkg-release`. They hold the cross-service
+  rules and the traps met on real changes, and point at each repository's
+  own `AGENTS.md`, homelab `docs/api/` and `pkg` `AGENTS.md` for facts.
+- `no-comments` review skill and its `comment-reviewer` agent: kill
+  narration, fix the code a comment was covering for, offer checks for
+  constraints, never touch tooling directives or exported doc comments.
+- The Go change and GitOps change runbooks route to them.
+
 ## [0.4.0] - Unreleased
 
 ### Added
