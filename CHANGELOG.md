@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0] - Unreleased
+
+### Added
+
+- 11 runbooks under platform-mode, indexed in the router: investigate,
+  incident, change-gitops, change-go, gate-local-stack, kind-bringup,
+  release-train, dependency-review, campaign, slim-instructions, ship.
+  Each links the repository doc that owns the facts and lists the traps
+  met on real runs.
+- The session-start hook names the router's absolute directory, so
+  relative runbook and principle paths resolve.
+
 ## [0.2.0] - Unreleased
 
 ### Added
