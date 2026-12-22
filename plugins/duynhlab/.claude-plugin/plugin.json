@@ -1,0 +1,13 @@
+{
+  "name": "duynhlab",
+  "version": "0.1.0",
+  "description": "platform-mode routes every task to a runbook and applies evidence-first principles across GitOps, Kind, the local stack, releases and the Go services.",
+  "author": {
+    "name": "duynhlab",
+    "url": "https://github.com/duynhlab"
+  },
+  "homepage": "https://github.com/duynhlab/skills",
+  "repository": "https://github.com/duynhlab/skills",
+  "license": "MIT",
+  "keywords": ["platform", "gitops", "kubernetes", "go", "runbooks", "guard-hook"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "duynhlab",
+  "interface": {
+    "displayName": "duynhlab"
+  },
+  "plugins": [
+    {
+      "name": "duynhlab",
+      "source": {
+        "source": "local",
+        "path": "./plugins/duynhlab"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL",
+        "products": ["CODEX"]
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
