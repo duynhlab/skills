@@ -19,7 +19,6 @@ run_guard() {
   for option in "$@"; do
     case $option in
       NO_JQ=1) path=/dev/null ;;
-      CODEX=1) ;;
       BRANCH=*|GUARD_KIND_CLUSTERS=*|GUARD_COMPOSE_PROJECTS=*) export "${option?}" ;;
       *) return 1 ;;
     esac
@@ -27,17 +26,14 @@ run_guard() {
   PATH=$path "$BASH" "$guard" <<<"$payload"
 }
 
-# Generate all payloads in one jq invocation. Both clients use tool_input.command.
+# Generate all payloads in one jq invocation.
 # In a command, a literal \n or \t stands for a newline or tab (heredoc rows).
 cases=$(jq -Rr '
   select(length > 0) | split("\t") | .[2] //= "" |
   {cwd:"/fixture dir", hook_event_name:"PreToolUse", tool_name:"Bash",
    tool_input:{command:(.[1] | gsub("\\\\n"; "\n") | gsub("\\\\t"; "\t"))}, session_id:"test", tool_use_id:"call",
    permission_mode:"default", transcript_path:"/fixture"} as $base |
-  (if .[2] | contains("CODEX=1") then
-     $base + {turn_id:"turn",model:"test",transcript_path:null,
-              tool_input:($base.tool_input + {description:null})}
-   else $base end) as $payload |
+  $base as $payload |
   [.[0], .[1], ($payload | tojson), .[2]] | join("\t")
 ' <<'CASES'
 deny	git add -A
@@ -181,10 +177,6 @@ allow	printf '%s' 'git add -A; find /'
 allow	echo "ok && git add . | find /"
 allow	echo '$(git add -A)'
 allow	echo ok # git add -A
-allow	git add src/file	CODEX=1
-deny	git add -A	CODEX=1
-deny	git push	CODEX=1 BRANCH=main
-ask	gh pr merge	CODEX=1
 ask	git add -A	NO_JQ=1
 ask	/usr/bin/kubectl get secrets	NO_JQ=1
 allow	echo hello	NO_JQ=1

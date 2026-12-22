@@ -12,14 +12,10 @@ err() {
   fail=1
 }
 
-for f in .claude-plugin/marketplace.json .agents/plugins/marketplace.json \
-  "$plugin"/.claude-plugin/plugin.json "$plugin"/.codex-plugin/plugin.json \
+for f in .claude-plugin/marketplace.json "$plugin"/.claude-plugin/plugin.json \
   "$plugin"/hooks/*.json; do
   jq -e . "$f" >/dev/null 2>&1 || err "$f is not valid JSON"
 done
-v1="$(jq -r .version "$plugin/.claude-plugin/plugin.json")"
-v2="$(jq -r .version "$plugin/.codex-plugin/plugin.json")"
-[[ "$v1" == "$v2" ]] || err "plugin versions differ: claude $v1, codex $v2"
 
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate . >/dev/null || err "marketplace manifest is invalid"

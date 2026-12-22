@@ -16,7 +16,7 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 0
 fi
 
-# Both clients send the shell command as a string in tool_input.command.
+# Claude Code sends the shell command as a string in tool_input.command.
 mapfile -d '' -t fields < <(jq -j '(.cwd // ""), "\u0000", (.tool_input.command | strings), "\u0000"' <<<"$payload")
 cwd=${fields[0]:-$PWD}
 cmd=${fields[1]:-}

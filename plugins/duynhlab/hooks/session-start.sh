@@ -2,7 +2,7 @@
 # SessionStart: load the platform-mode router into the session context.
 set -euo pipefail
 
-# Codex may expand ${CLAUDE_PLUGIN_ROOT} without exporting it.
+# Fall back to this script's location when run by hand.
 root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 router="$root/skills/platform-mode/SKILL.md"
 [[ -f "$router" ]] || exit 0
