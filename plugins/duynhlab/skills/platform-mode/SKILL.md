@@ -111,6 +111,8 @@ Skills at `../<name>/SKILL.md`. Read the one the task names before acting.
 - **pkg-release**: changing or releasing a `pkg` module, bumping it in services.
 - **no-comments**: review the comments a change added (run by hand; spawns the
   `comment-reviewer` agent).
+- **reflect**: the owner corrected how work was done, or asked to remember a
+  lesson: file it as a rule in the right home (run by hand).
 
 Repository skills stay in their repository: homelab keeps
 `homelab-docs`, `homelab-drawio`, `homelab-proposals` and
