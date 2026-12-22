@@ -102,7 +102,8 @@ Skills at `../<name>/SKILL.md`. Read the one the task names before acting.
   messages.
 - **git-worktrees**: creating, using and removing worktrees; proving a branch
   landed before deleting it.
-- **go-service**: the layers, modes, config and shutdown every service shares.
+- **go-service**: any change to a handler, endpoint, mode, config, startup or
+  shutdown; the layers every service shares.
 - **go-api-contract**: a route, RPC, payload, error code or auth rule changes.
 - **go-data**: Postgres access, migrations, idempotency, money, outbox.
 - **go-temporal**: workflow or activity code, worker setup, retry policy.

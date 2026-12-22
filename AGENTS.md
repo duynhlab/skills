@@ -12,6 +12,7 @@ plugins/duynhlab/
   .claude-plugin/plugin.json        # plugin manifest
   hooks/                            # session-start.sh, guard.sh, hook configs
   skills/platform-mode/             # the router, loaded at session start
+  evals/router-*/                   # routing evals: prompt + tool_used graders
 scripts/check.sh                    # the gate CI runs
 scripts/test-guard.sh               # table tests for the guard hook
 ```
@@ -24,6 +25,12 @@ scripts/test-guard.sh               # table tests for the guard hook
   invokes hooks):
   `claude -p --plugin-dir plugins/duynhlab --allowedTools Bash "Run: find / -maxdepth 0"`
   must report the guard's deny reason.
+- A change to the router, a runbook or a skill trigger runs the routing
+  evals and reports the scores in the PR (not in CI: each run costs model
+  calls):
+  `cd plugins/duynhlab && claude plugin eval . --tag router --model haiku -j 4 --no-publish`.
+  Each case expects the runbook (and domain skills) an agent must open; the
+  no-plugin baseline scores 0. A new runbook or domain skill gets a case.
 - A new skill is listed in the platform-mode router, or the check fails.
 - Every guard rule has test rows in `scripts/test-guard.sh` and names the
   safe alternative when it denies.

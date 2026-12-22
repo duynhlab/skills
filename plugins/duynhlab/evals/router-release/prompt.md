@@ -1,0 +1,12 @@
+---
+name: router-release
+tags: [router]
+runs: 3
+max_turns: 8
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
+Plan only, do not change anything. Task: Cut a release of cart-service from dev to main and tag it.
+
+Open the runbook you would follow for this task and any domain skill it
+needs, then reply with the runbook's file name and its first step.
