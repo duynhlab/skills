@@ -1,2 +1,4 @@
 # Local extra leak patterns for scripts/check.sh; never committed.
 .leak-patterns
+# claude plugin eval output.
+plugins/duynhlab/evals/results/

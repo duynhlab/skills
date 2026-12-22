@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.0] - Unreleased
+
+### Added
+
+- Routing evals for `claude plugin eval`: 15 cases, one per runbook plus the
+  Go domain skills, each graded by which runbook and skills the agent opens.
+  With the plugin every case scores 100% on haiku; without it, 0%.
+
+### Changed
+
+- The Go change runbook reads the domain skills first, before branching and
+  writing the failing test; it used to read them after the code was done.
+  The `go-service` router entry names the changes that need it (a handler,
+  endpoint, mode, config, startup, shutdown). Found by the evals: adding an
+  endpoint skipped `go-service` in 2 of 3 runs.
+
 ## [0.6.0] - Unreleased
 
 ### Added
