@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.6.0] - Unreleased
+
+### Added
+
+- `reflect` skill (run by hand): collects the owner's corrections from the
+  session, files each in one home (principle, runbook, domain skill, guard
+  hook, a repository's `AGENTS.md`, or private memory), proposes the exact
+  sentences before editing, ships them with a version bump and retires the
+  memory notes they replace.
+
 ## [0.5.1] - Unreleased
 
 ### Changed
