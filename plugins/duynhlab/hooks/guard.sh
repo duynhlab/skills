@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
 # Only fixed messages go on stdout. Never echo command arguments.
 emit() {
@@ -7,7 +7,13 @@ emit() {
   exit 0
 }
 
-payload=$(</dev/stdin)
+# A guard that crashes must not let the command through: Claude Code treats
+# a non-zero exit as a non-blocking error.
+trap 'emit ask "The guard hook failed on this command. Review it before running."' ERR
+
+# Claude Code passes the payload on a socket, where $(</dev/stdin) fails.
+# read is a builtin, so this also works when PATH has no coreutils.
+IFS= read -r -d '' payload || true
 if ! command -v jq >/dev/null 2>&1; then
   tools='git|find|grep|rg|du|locate|docker|docker-compose|make|kind|gh|sudo|flux|tofu|terraform|kill|pkill|killall|kubectl|bao|vault|cat'
   if [[ $payload =~ (^|[^[:alnum:]_-])($tools)([^[:alnum:]_-]|$) ]]; then

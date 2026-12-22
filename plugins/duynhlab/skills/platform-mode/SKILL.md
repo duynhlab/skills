@@ -12,9 +12,64 @@ The repository you are in owns its facts (layout, commands, gates) in its
 `AGENTS.md`. This plugin owns how work is done across all of them. When the
 two disagree about a repository fact, the repository wins.
 
+Principle skills live at `../principle-<name>/SKILL.md` from this file. Read
+the leaf in full before applying it; cite only principles you read this
+session.
+
+## Non-negotiables
+
+- **A fact the change depends on** (version, default, limit, behaviour):
+  **principle-evidence-at-source**.
+- **Before saying done:** **principle-verify-the-real-thing** and
+  **principle-green-before-done**.
+- **Changing behaviour in code:** **principle-tests-first**.
+- **Merge, delete, restart, sudo, or a shared system:**
+  **principle-ask-before-shared-state**.
+- **Running anything heavy on the host:** **principle-respect-the-host**.
+- **Text that leaves for a public repo:** **principle-public-hygiene**.
+- **Replies:** Vietnamese in chat, English in the repo
+  (**principle-teach-the-mechanism**).
+
 ## Principles
 
-None yet. Principles land in the next release.
+Each entry names when it applies.
+
+**Verification**
+
+- **principle-evidence-at-source**: A version, default, limit or "X cannot do
+  Y" is about to go into code, docs or a decision.
+- **principle-verify-the-real-thing**: Proving a fix or a claim: test the
+  thing asked about, not a copy.
+- **principle-green-before-done**: Before opening a PR, and after every push.
+- **principle-tests-first**: Fixing a bug or changing behaviour in any repo.
+- **principle-measure-then-claim**: Claiming a cause, a speedup or a bound.
+
+**Change safety**
+
+- **principle-ask-before-shared-state**: A command merges, deletes,
+  restarts, uses sudo, or touches a system others use.
+- **principle-respect-the-host**: Starting a stack, building images,
+  searching the filesystem, stopping processes.
+- **principle-isolate-parallel-work**: More than one agent, a worktree, or
+  files you did not write.
+
+**Design**
+
+- **principle-decide-and-explain**: A reversible technical choice is open.
+- **principle-greenfield-cut-over**: A change would add a migration path,
+  a compatibility shim, or a superseding ADR.
+- **principle-platform-owns-shared**: Database roles, grants, or code more
+  than one service needs.
+
+**Writing and reporting**
+
+- **principle-one-source-short-text**: Writing a rule, a doc, or a manifest
+  comment.
+- **principle-public-hygiene**: Anything committed to a public repo.
+- **principle-teach-the-mechanism**: Explaining a result or a design to the
+  owner.
+- **principle-report-at-milestones**: A long task, or reading a PR's
+  feedback.
 
 ## Runbooks
 

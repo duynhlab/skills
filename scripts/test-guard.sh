@@ -221,5 +221,22 @@ while IFS=$'\t' read -r expected cmd payload overrides; do
   fi
 done <<<"$cases"
 
+# Claude Code hands the payload over a socket, not a file or a pipe.
+socket_out=$(python3 - "$guard" <<'PY'
+import socket, subprocess, sys
+a, b = socket.socketpair()
+a.sendall(b'{"cwd":"/tmp","tool_input":{"command":"find / -name x"}}')
+a.shutdown(socket.SHUT_WR)
+r = subprocess.run(["bash", sys.argv[1]], stdin=b, capture_output=True, text=True)
+print(r.returncode, r.stdout.strip())
+PY
+)
+if [[ $socket_out == '0 '*'"permissionDecision":"deny"'* ]]; then
+  ((passed += 1))
+else
+  printf 'FAIL expected deny over a socket, got %s\n' "$socket_out" >&2
+  ((failed += 1))
+fi
+
 printf '%d passed, %d failed\n' "$passed" "$failed"
 ((failed == 0 && passed > 0))

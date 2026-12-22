@@ -52,9 +52,9 @@ for dir in "$plugin"/skills/*/; do
     *) grep -qF "**$name**" <<<"$domain" || err "$name is not listed under platform-mode Domain skills" ;;
   esac
 done
-for listed in $(grep -ohE '^- \*\*[a-z0-9-]+\*\*' <<<"$principles"$'\n'"$domain" | tr -d '*-'); do
-  [[ -f "$plugin/skills/$listed/SKILL.md" ]] || err "platform-mode lists $listed, which has no skill"
-done
+while read -r listed; do
+  [[ -z "$listed" || -f "$plugin/skills/$listed/SKILL.md" ]] || err "platform-mode lists $listed, which has no skill"
+done < <(grep -ohE '^- \*\*[a-z0-9-]+\*\*' <<<"$principles"$'\n'"$domain" | sed -E 's/^- \*\*//; s/\*\*$//')
 refs="$(cat "$mode/SKILL.md" "$mode"/runbooks/*.md 2>/dev/null || true)"
 while read -r p; do
   [[ -z "$p" || -f "$plugin/skills/$p/SKILL.md" ]] || err "platform-mode references missing skill $p"
