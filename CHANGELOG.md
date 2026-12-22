@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.1] - Unreleased
+
+### Changed
+
+- Three rules filed from the owner's corrections with `reflect`:
+  `principle-decide-and-explain` records the rejected alternatives and
+  implements once; the router reads a domain skill before planning, not
+  only before acting; the Kind runbook gates on functional evidence and
+  does not hold the cluster for an alert soak.
+
 ## [0.7.0] - Unreleased
 
 ### Added
