@@ -1,6 +1,8 @@
 ### Ship
 
-Use when finishing any runbook that commits, pushes or opens a PR.
+Use when finishing any runbook that commits, pushes or opens a PR. Write the
+branch name, commit message and PR text with the **git-pr** skill; work in a
+worktree per the **git-worktrees** skill.
 
 1. Verify the repository's Git identity and read its `AGENTS.md` for the required author and co-author trailer (**principle-evidence-at-source**).
 2. Work on a branch. Never push directly to `main`.
