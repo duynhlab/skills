@@ -29,15 +29,19 @@ its dictionary:
 
 ## Commit messages
 
-- Write in English, in **semantic (Conventional Commits) format** with a
-  consistent scope: `type(scope): description`. The description is a
+- Write in English, in [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+  format with a consistent scope: `type(scope): description`. The description is a
   lower-case imperative without a trailing period: `feat(databases): set
   PostgreSQL client names`.
-- **Types:** `feat`, `fix`, `docs`, `chore`, `refactor`, `ci`, `perf`.
+- **Types** are the `@commitlint/config-conventional` set: `build`, `chore`,
+  `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`.
+- **Breaking change:** `!` after the type or scope (`feat(obsx)!: …`), or a
+  `BREAKING CHANGE: <what breaks>` footer before the trailer.
 - **Scope** is one of the repository's CHANGELOG components, lower-cased
   (in homelab: `gitops`, `gateway`, `observability`, `databases`, `secrets`,
   `security`, `services`, `temporal`, `local-stack`, `docs`, `proposals`,
-  `ci`). Include a scope whenever one fits; omit it only for a genuinely
+  `ci`). In `pkg` the scope is the module path (`feat(logger/slogx): …`).
+  A repository without a CHANGELOG picks a short noun for the area touched. Include a scope whenever one fits; omit it only for a genuinely
   cross-cutting change (`type: description`).
 - Keep the subject line, including the `type(scope):` prefix, to at most 72
   characters.
@@ -99,6 +103,11 @@ Use a short kebab-case description after one of these prefixes:
 | `refactor/` | Restructuring without changing behavior |
 | `perf/` | Performance improvement |
 | `ci/` | CI workflows and automation |
+| `test/` | Tests only |
+| `build/` | Build system, images, dependency manifests |
+
+These are the prefixes the shared `pr-checks` workflow accepts; a `style` or
+`revert` change goes on a `chore/` branch.
 
 Examples: `feat/postgres-client-names`, `docs/database-access-guide`.
 
