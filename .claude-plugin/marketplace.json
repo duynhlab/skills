@@ -1,0 +1,16 @@
+{
+  "name": "duynhlab",
+  "owner": {
+    "name": "duynhlab"
+  },
+  "metadata": {
+    "description": "Personal agent skills for the duynhlab platform"
+  },
+  "plugins": [
+    {
+      "name": "duynhlab",
+      "source": "./plugins/duynhlab",
+      "description": "platform-mode routes every task to a runbook and applies evidence-first principles across GitOps, Kind, the local stack, releases and the Go services."
+    }
+  ]
+}
