@@ -73,7 +73,26 @@ Each entry names when it applies.
 
 ## Runbooks
 
-None yet. Runbooks land in the next release.
+Match the task to one runbook and open it. Copy its steps into a todo list
+first; a step you skip stays in the list as `skip: <reason>`. Every runbook
+that changes a repo ends with Ship.
+
+| Runbook | Use when | File |
+|---------|----------|------|
+| Investigation | Read-only question, root cause, impact | `runbooks/investigate.md` |
+| Incident | Kind or the local stack is broken now | `runbooks/incident.md` |
+| GitOps change | Manifests, pins, policies, Flux waves in homelab | `runbooks/change-gitops.md` |
+| Go service change | Code in a service repo or `pkg` | `runbooks/change-go.md` |
+| Local-stack audit | Release gate on Docker Compose | `runbooks/gate-local-stack.md` |
+| Kind bring-up | Kind cluster, Kind audit, verify on Kind | `runbooks/kind-bringup.md` |
+| Release | Cut a service release (dev/main) or a `pkg` module tag | `runbooks/release-train.md` |
+| Dependency PRs | Renovate or other bump PRs | `runbooks/dependency-review.md` |
+| Campaign | One change across many repos | `runbooks/campaign.md` |
+| Slim instructions | AGENTS.md, CLAUDE.md, a skill or memory grew or drifted | `runbooks/slim-instructions.md` |
+| Ship | Commit, push, PR; the end of every runbook that ships | `runbooks/ship.md` |
+
+No runbook fits: write one in the todo list from the closest runbook's
+shape, and say so in the first message.
 
 ## Domain skills
 
