@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "duynhlab-kb": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR}/../knowledge-base/scripts/mcp.mjs",
+        "--here",
+        "--auto"
+      ]
+    }
+  }
+}

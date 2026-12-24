@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0] - Unreleased
+
+### Added
+
+- The plugin carries the knowledge-base MCP server (`.mcp.json`). It starts
+  `../knowledge-base/scripts/mcp.mjs --here` beside the project, so every
+  checkout and worktree where the plugin is on has the docs tools with no
+  per-directory setup, and answers from that checkout's own `docs/`. Tool
+  names are `mcp__plugin_duynhlab_duynhlab-kb__*`. Without a
+  `knowledge-base` checkout beside the project the server shows as failed
+  and nothing else changes.
+
 ## [0.9.0] - Unreleased
 
 ### Changed

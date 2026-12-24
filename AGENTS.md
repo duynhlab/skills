@@ -11,6 +11,7 @@ repositories; this one only holds how the work is done.
 plugins/duynhlab/
   .claude-plugin/plugin.json        # plugin manifest
   hooks/                            # session-start.sh, guard.sh, hook configs
+  .mcp.json                         # the knowledge-base MCP server, per checkout
   skills/platform-mode/             # the router, loaded at session start
   evals/router-*/                   # routing evals: prompt + tool_used graders
 scripts/check.sh                    # the gate CI runs
