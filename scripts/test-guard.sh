@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# GUARD_BASH runs the guard under another bash, e.g. the 3.2 of macOS.
 guard=plugins/duynhlab/hooks/guard.sh
 passed=0
 failed=0
@@ -19,11 +20,12 @@ run_guard() {
   for option in "$@"; do
     case $option in
       NO_JQ=1) path=/dev/null ;;
+      MODE=*) payload=${payload/'"permission_mode":"default"'/"\"permission_mode\":\"${option#MODE=}\""} ;;
       BRANCH=*|GUARD_KIND_CLUSTERS=*|GUARD_COMPOSE_PROJECTS=*) export "${option?}" ;;
       *) return 1 ;;
     esac
   done
-  PATH=$path "$BASH" "$guard" <<<"$payload"
+  PATH=$path "${GUARD_BASH:-$BASH}" "$guard" <<<"$payload"
 }
 
 # Generate all payloads in one jq invocation.
@@ -197,6 +199,18 @@ ask	kubectl get configmap/app secret/db -o yaml
 ask	kubectl get configmap,secret -o json
 allow	kubectl get configmap/app -o yaml
 allow	git add -p src/file
+allow	git commit -m update	MODE=bypassPermissions
+allow	sudo apt-get update	MODE=bypassPermissions
+allow	make down	MODE=bypassPermissions
+allow	gh pr merge 1	MODE=bypassPermissions
+allow	git status	NO_JQ=1 MODE=bypassPermissions
+deny	git push origin main	MODE=bypassPermissions
+deny	git add .	MODE=bypassPermissions
+deny	find /	MODE=bypassPermissions
+deny	make up	GUARD_COMPOSE_PROJECTS=local-stack MODE=bypassPermissions
+ask	git commit -m update	MODE=acceptEdits
+ask	sudo apt-get update	MODE=auto
+ask	git status	NO_JQ=1
 CASES
 )
 
@@ -223,11 +237,11 @@ done <<<"$cases"
 
 # Claude Code hands the payload over a socket, not a file or a pipe.
 socket_out=$(python3 - "$guard" <<'PY'
-import socket, subprocess, sys
+import os, socket, subprocess, sys
 a, b = socket.socketpair()
 a.sendall(b'{"cwd":"/tmp","tool_input":{"command":"find / -name x"}}')
 a.shutdown(socket.SHUT_WR)
-r = subprocess.run(["bash", sys.argv[1]], stdin=b, capture_output=True, text=True)
+r = subprocess.run([os.environ.get("GUARD_BASH", "bash"), sys.argv[1]], stdin=b, capture_output=True, text=True)
 print(r.returncode, r.stdout.strip())
 PY
 )

@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+# Runs on the bash 3.2 that macOS ships: no mapfile, no [[ -v ]], and an
+# empty "${array[@]}" is an unbound variable under set -u.
+
+# A bypassPermissions session has approved every call: asks are dropped,
+# denies still block.
+mode=
+
 # Only fixed messages go on stdout. Never echo command arguments.
 emit() {
+  if [[ $1 == ask && $mode == bypassPermissions ]]; then exit 0; fi
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"%s","permissionDecisionReason":"%s"}}\n' "$1" "$2"
   exit 0
 }
@@ -14,6 +22,9 @@ trap 'emit ask "The guard hook failed on this command. Review it before running.
 # Claude Code passes the payload on a socket, where $(</dev/stdin) fails.
 # read is a builtin, so this also works when PATH has no coreutils.
 IFS= read -r -d '' payload || true
+if [[ $payload =~ \"permission_mode\"[[:space:]]*:[[:space:]]*\"([[:alpha:]]+)\" ]]; then
+  mode=${BASH_REMATCH[1]}
+fi
 if ! command -v jq >/dev/null 2>&1; then
   tools='git|find|grep|rg|du|locate|docker|docker-compose|make|kind|gh|sudo|flux|tofu|terraform|kill|pkill|killall|kubectl|bao|vault|cat'
   if [[ $payload =~ (^|[^[:alnum:]_-])($tools)([^[:alnum:]_-]|$) ]]; then
@@ -23,9 +34,9 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 # Claude Code sends the shell command as a string in tool_input.command.
-mapfile -d '' -t fields < <(jq -j '(.cwd // ""), "\u0000", (.tool_input.command | strings), "\u0000"' <<<"$payload")
-cwd=${fields[0]:-$PWD}
-cmd=${fields[1]:-}
+cwd='' cmd=''
+{ IFS= read -r -d '' cwd && IFS= read -r -d '' cmd; } < <(jq -j '(.cwd // ""), "\u0000", (.tool_input.command | strings), "\u0000"' <<<"$payload") || true
+cwd=${cwd:-$PWD}
 reason=
 ask() {
   if [[ -z $reason ]]; then reason=$1; fi
@@ -139,7 +150,7 @@ check_search() {
 
 compose_up() {
   local clusters
-  if [[ -v GUARD_KIND_CLUSTERS ]]; then
+  if [[ -n ${GUARD_KIND_CLUSTERS+set} ]]; then
     clusters=$GUARD_KIND_CLUSTERS
   else
     command -v kind >/dev/null || return 0
@@ -152,7 +163,7 @@ compose_up() {
 
 cluster_up() {
   local projects
-  if [[ -v GUARD_COMPOSE_PROJECTS ]]; then
+  if [[ -n ${GUARD_COMPOSE_PROJECTS+set} ]]; then
     projects=$GUARD_COMPOSE_PROJECTS
   else
     command -v docker >/dev/null || return 0
@@ -340,7 +351,7 @@ scan() {
       if [[ $ch != [[:space:]] || $ch == $'\n' ]]; then
         piped=false
         if [[ $ch == '|' && $next != '|' ]]; then piped=true; fi
-        check_segment "$piped" "${words[@]}"
+        check_segment "$piped" ${words[@]+"${words[@]}"}
         words=()
         if [[ $ch == $'\n' ]] && ((${#heredocs[@]})); then
           skip_heredocs
@@ -352,7 +363,7 @@ scan() {
     fi
   done
   if [[ -n $word ]]; then words+=("$word"); fi
-  check_segment false "${words[@]}"
+  check_segment false ${words[@]+"${words[@]}"}
 }
 
 pos=0

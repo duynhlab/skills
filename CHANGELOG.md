@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.0] - Unreleased
+
+### Fixed
+
+- The guard runs on the bash 3.2 that macOS ships. It used `mapfile` and
+  `[[ -v ]]`, so on a Mac it failed on every Bash command and asked the
+  owner to review each one, `ls` included. CI now runs the guard tests
+  under bash 3.2 as well.
+
+### Changed
+
+- In a `bypassPermissions` session the guard drops its asks and keeps its
+  denies: a full-permission session no longer stops on a prompt, and a
+  push to `main`, `git add .` or a search from `/` is still refused.
+
 ## [0.7.1] - Unreleased
 
 ### Changed
