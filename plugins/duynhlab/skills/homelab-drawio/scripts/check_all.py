@@ -15,7 +15,7 @@ It is docs/platform/architecture/validate-baseline.json, beside the index of
 all diagrams.
 After reducing warnings, lower the baseline with --update in the same PR.
 
-Usage: check_all.py [--root <repo>] [--update]
+Usage: [DOCS_ROOT=<project>] check_all.py [--update]
 """
 from __future__ import annotations
 
@@ -59,13 +59,14 @@ def check(root: str) -> tuple[list[str], dict[str, int]]:
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="check every committed diagram")
-    p.add_argument("--root", default=os.environ.get("DOCS_ROOT") or os.getcwd(),
-                   help="project root, the directory that holds docs/ (default: $DOCS_ROOT, else the current directory)")
+    p = argparse.ArgumentParser(description="check every committed diagram under $DOCS_ROOT (default: the current directory)")
     p.add_argument("--update", action="store_true", help="rewrite the WARN baseline from the current diagrams")
     a = p.parse_args()
-    problems, counts = check(a.root)
-    path = os.path.join(a.root, BASELINE)
+    # The project root, the directory that holds docs/. It comes from the
+    # environment, not from an argument: every path below is built from it.
+    root = os.path.realpath(os.environ.get("DOCS_ROOT") or os.getcwd())
+    problems, counts = check(root)
+    path = os.path.join(root, BASELINE)
     if a.update:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:

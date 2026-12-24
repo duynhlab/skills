@@ -40,12 +40,18 @@ class TestCheckAll(unittest.TestCase):
             shutil.rmtree(self.root)
 
     def run_main(self, *args):
-        argv, sys.argv = sys.argv, ["check_all.py", "--root", self.root, *args]
+        argv, sys.argv = sys.argv, ["check_all.py", *args]
+        before = os.environ.get("DOCS_ROOT")
+        os.environ["DOCS_ROOT"] = self.root
         try:
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 code = check_all.main()
         finally:
             sys.argv = argv
+            if before is None:
+                del os.environ["DOCS_ROOT"]
+            else:
+                os.environ["DOCS_ROOT"] = before
         return code, out.getvalue()
 
     def write_baseline(self, data):

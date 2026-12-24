@@ -8,6 +8,9 @@ Newest first.
 
 ## [1.3.0] - 2026-12-24
 
+- `scripts/check_all.py` takes the project root from `DOCS_ROOT` (default:
+  the current directory) and no longer accepts `--root`: no file path is
+  built from a command-line argument.
 - Follow the refiled docs: a domain keeps its diagrams in
   `docs/<domain>/diagrams/`, so `scripts/check_all.py` checks every
   `docs/**/*.ir.yaml` (it looked only under `docs/architecture/`, which is
