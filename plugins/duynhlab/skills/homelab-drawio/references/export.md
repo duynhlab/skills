@@ -7,10 +7,10 @@ Paths are resolved from wherever you run it, so give them relative to the repo
 root and run from the repo root:
 
 ```bash
-python3 <skill>/scripts/export.py docs/architecture/platform/topology.drawio
+python3 <skill>/scripts/export.py docs/platform/diagrams/topology.drawio
 # SVG beside the source; add the PNG under img/ in the same run:
-python3 <skill>/scripts/export.py docs/architecture/platform/topology.drawio \
-        --png --png-dir docs/architecture/platform/img
+python3 <skill>/scripts/export.py docs/platform/diagrams/topology.drawio \
+        --png --png-dir docs/platform/diagrams/img
 ```
 
 `--png-dir` exists because the repo keeps the SVG beside its source and the PNG

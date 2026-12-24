@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(SKILL, "scripts"))
 
 import check_all  # noqa: E402
 
-FIXTURE = "docs/architecture/api/product-cache-miss"
+FIXTURE = "docs/services/diagrams/product-cache-miss"
 
 
 class TestCheckAll(unittest.TestCase):
@@ -30,7 +30,7 @@ class TestCheckAll(unittest.TestCase):
         if not os.path.exists(os.path.join(REPO, FIXTURE + ".ir.yaml")):
             self.skipTest("DOCS_ROOT does not name a project with " + FIXTURE)
         self.root = tempfile.mkdtemp()
-        os.makedirs(os.path.join(self.root, "docs/architecture/api"))
+        os.makedirs(os.path.join(self.root, os.path.dirname(FIXTURE)))
         for ext in (".ir.yaml", ".drawio"):
             shutil.copy(os.path.join(REPO, FIXTURE + ext), os.path.join(self.root, FIXTURE + ext))
         self.drawio = FIXTURE + ".drawio"
@@ -40,16 +40,24 @@ class TestCheckAll(unittest.TestCase):
             shutil.rmtree(self.root)
 
     def run_main(self, *args):
-        argv, sys.argv = sys.argv, ["check_all.py", "--root", self.root, *args]
+        argv, sys.argv = sys.argv, ["check_all.py", *args]
+        before = os.environ.get("DOCS_ROOT")
+        os.environ["DOCS_ROOT"] = self.root
         try:
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 code = check_all.main()
         finally:
             sys.argv = argv
+            if before is None:
+                del os.environ["DOCS_ROOT"]
+            else:
+                os.environ["DOCS_ROOT"] = before
         return code, out.getvalue()
 
     def write_baseline(self, data):
-        with open(os.path.join(self.root, check_all.BASELINE), "w") as fh:
+        path = os.path.join(self.root, check_all.BASELINE)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
             json.dump(data, fh)
 
     def test_clean_diagram_passes(self):

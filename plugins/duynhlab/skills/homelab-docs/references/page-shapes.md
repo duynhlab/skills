@@ -8,7 +8,8 @@ content a page has; they are not a list of sections to fill.
 The ADR-083 contract column names the reader contract the page serves; the
 generic template for each contract is in
 `docs/_templates/` (`docs/_templates/README.md`), and an area
-variant wins when the page belongs to that area's series. Pages that teach
+variant, kept in the same folder, wins when the page belongs to that area's
+series. Pages that teach
 also follow [teaching.md](teaching.md).
 
 | Reader needs | ADR-083 contract | Homelab shape | Copy from |
@@ -16,13 +17,13 @@ also follow [teaching.md](teaching.md).
 | Find the right page | — | Hub | `docs/observability/README.md` (model) |
 | Reach a first success, step by step | Tutorial | Tutorial | `_templates/tutorial.md` (`docs/_templates/tutorial.md`) |
 | Do a known task (rotate, add, promote, change) | How-to | Task guide | `_templates/how-to.md` (`docs/_templates/how-to.md`) |
-| Act on an alert or incident | How-to | Runbook | `runbooks/_TEMPLATE.md` (`docs/observability/runbooks/_TEMPLATE.md`) |
-| Look up a fact | Reference | Catalog or contract | `_templates/reference.md` (`docs/_templates/reference.md`); service contracts: `docs/api/_template-service.md` |
+| Act on an alert or incident | How-to | Runbook | `_templates/runbook.md` (`docs/_templates/runbook.md`) |
+| Look up a fact | Reference | Catalog or contract | `_templates/reference.md` (`docs/_templates/reference.md`); service contracts: `_templates/service-api.md` (`docs/_templates/service-api.md`) |
 | Understand how a subsystem works here | Explanation | Architecture guide (house shape) | `docs/observability/profiling/README.md` (model) |
 | Understand one mechanism | Explanation | Explanation | `_templates/explanation.md` (`docs/_templates/explanation.md`) |
-| Learn a mechanism in depth, in a series | Explanation | Learning chapter | `fundamentals/_template.md` (`docs/databases/fundamentals/_template.md`), `internals/_template.md` (`docs/observability/clickhouse/internals/_template.md`) |
+| Learn a mechanism in depth, in a series | Explanation | Learning chapter | `_templates/postgresql-chapter.md` (`docs/_templates/postgresql-chapter.md`), `_templates/clickhouse-chapter.md` (`docs/_templates/clickhouse-chapter.md`) |
 | Decide or record a decision | — | Research, RFC, ADR | [homelab-proposals](../../homelab-proposals/SKILL.md) |
-| Promote accepted RFC research into an area guide (RFC process step 4) | Explanation | Domain doc, house shape | this skill; the RFC links it (`rfc/README.md` (`docs/proposals/rfc/README.md`)) |
+| Promote accepted RFC research into an area guide (RFC process step 4) | Explanation | Domain doc, house shape | this skill; the RFC links it (`rfc/README.md` (`docs/decisions/rfc/README.md`)) |
 
 ## Hub
 
@@ -52,7 +53,7 @@ platform behaviour → operations → references.
 ## Runbook
 
 The reader is on call and has the alert name. Copy
-`runbooks/_TEMPLATE.md` (`docs/observability/runbooks/_TEMPLATE.md`);
+`_templates/runbook.md` (`docs/_templates/runbook.md`);
 it owns the section order (frontmatter, Meaning, Impact, Safety, Diagnosis,
 Mitigation, Recovery validation, Escalation, Related). What each section must
 do:
@@ -90,7 +91,8 @@ hand. When the thing has an owning record, link it in the row.
 
 ## Learning chapter
 
-Copy the area's `_template.md` and keep its order: hook → quick facts →
+Copy the series' chapter template (`docs/_templates/postgresql-chapter.md` or
+`docs/_templates/clickhouse-chapter.md`) and keep its order: hook → quick facts →
 questions the chapter answers → mental model → mechanism → homelab evidence →
 bounded observation → review gate. Name the mechanism in the title. State the
 deployment status in the frontmatter and keep **reference — not deployed**

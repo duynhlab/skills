@@ -4,7 +4,7 @@
     {
       "id": 0,
       "name": "platform-overview",
-      "prompt": "In the homelab repo, make me a Draw.io (.drawio) architecture diagram that puts the whole duynhlab platform on one page: the Envoy Gateway edge, the Go microservices, the datastores (PostgreSQL via CloudNativePG, Valkey, ClickHouse), the observability stack (VictoriaMetrics/Logs/Traces, Grafana, Pyroscope), and the control-plane controllers (Flux, KEDA, Kyverno, cert-manager, External Secrets, OpenBao, Temporal). Save it as docs/architecture/platform/platform-overview.drawio. It's a Draw.io file specifically, not Mermaid.",
+      "prompt": "In the homelab repo, make me a Draw.io (.drawio) architecture diagram that puts the whole duynhlab platform on one page: the Envoy Gateway edge, the Go microservices, the datastores (PostgreSQL via CloudNativePG, Valkey, ClickHouse), the observability stack (VictoriaMetrics/Logs/Traces, Grafana, Pyroscope), and the control-plane controllers (Flux, KEDA, Kyverno, cert-manager, External Secrets, OpenBao, Temporal). Save it as docs/platform/diagrams/platform-overview.drawio. It's a Draw.io file specifically, not Mermaid.",
       "expected_output": "A native (uncompressed) .drawio with domain-grouped boxes in the homelab semantic palette, embedded PNG logos on the deployed products, a legend, and clean layout. validate_house.py passes.",
       "files": [],
       "assertions": [
@@ -19,7 +19,7 @@
     {
       "id": 1,
       "name": "flux-dependency-tree",
-      "prompt": "Draw me the Flux Kustomization dependency chain for the local cluster as a Draw.io .drawio file: the dependsOn edges from flux-system through controllers-local and the infra waves (secrets, monitoring, databases, keda, temporal) down to apps-local. Nodes named exactly as the Kustomizations. Save it as docs/architecture/platform/flux-dependency-tree.drawio.",
+      "prompt": "Draw me the Flux Kustomization dependency chain for the local cluster as a Draw.io .drawio file: the dependsOn edges from flux-system through controllers-local and the infra waves (secrets, monitoring, databases, keda, temporal) down to apps-local. Nodes named exactly as the Kustomizations. Save it as docs/platform/diagrams/flux-dependency-tree.drawio.",
       "expected_output": "A native .drawio directed graph of Kustomizations with dependsOn edges, house palette (platform role for controllers), a legend, planned nodes dashed if any. validate_house.py passes.",
       "files": [],
       "assertions": [
@@ -33,7 +33,7 @@
     {
       "id": 2,
       "name": "observability-signal-path",
-      "prompt": "I need a Draw.io diagram (save under docs/architecture/observability/) showing how the four observability signals flow through the homelab platform: metrics, logs, traces and profiles leaving the services, through the collectors (Vector, OpenTelemetry), into the VictoriaMetrics / VictoriaLogs / VictoriaTraces / Pyroscope backends, and surfaced in Grafana. Use the signal colours.",
+      "prompt": "I need a Draw.io diagram (save under docs/observability/diagrams/) showing how the four observability signals flow through the homelab platform: metrics, logs, traces and profiles leaving the services, through the collectors (Vector, OpenTelemetry), into the VictoriaMetrics / VictoriaLogs / VictoriaTraces / Pyroscope backends, and surfaced in Grafana. Use the signal colours.",
       "expected_output": "A native .drawio request-path diagram using the four observability signal roles (metric/log/trace/profile) with correct fills, collector and backend boxes with logos, Grafana as the sink, a legend. validate_house.py passes.",
       "files": [],
       "assertions": [
@@ -48,12 +48,12 @@
     {
       "id": 3,
       "name": "cache-miss-sequence",
-      "prompt": "In the homelab repo, draw a Draw.io sequence view of one public product read that misses the cache and wins the stampede lock, from the browser through Envoy Gateway and product-service to Valkey, PgDog and product-db and back. Show the tiers and name the phases. Save it under docs/architecture/api/. Draw.io specifically, with the logos.",
+      "prompt": "In the homelab repo, draw a Draw.io sequence view of one public product read that misses the cache and wins the stampede lock, from the browser through Envoy Gateway and product-service to Valkey, PgDog and product-db and back. Show the tiers and name the phases. Save it under docs/services/diagrams/. Draw.io specifically, with the logos.",
       "expected_output": "An .ir.yaml with question: sequence and no coordinates, the generated .drawio beside it, and the SVG and PNG exports. Participants are in request order inside tier frames, every call has its return, phases cover consecutive messages, and validate.py --ir --strict passes.",
       "files": [],
       "assertions": [
         {"id": "ir_is_sequence", "text": "An .ir.yaml exists with `question: sequence`, no `layers`, and no x/y values anywhere."},
-        {"id": "verified", "text": "The IR header comment lists the manifests and docs/api pages each participant and message was checked against."},
+        {"id": "verified", "text": "The IR header comment lists the manifests and docs/services pages each participant and message was checked against."},
         {"id": "one_scenario", "text": "The diagram tells one path only; the hit, waiter and fail-open branches are left to a note or to the Mermaid sequence."},
         {"id": "calls_answered", "text": "Every `call` has a `return` with `reply_to`, or is `async`."},
         {"id": "phases", "text": "3 to 6 phases, in message order, none overlapping, each named for what happens."},

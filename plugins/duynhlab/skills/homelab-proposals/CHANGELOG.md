@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-24
+
+- Follow the refiled docs: design records are under `docs/decisions/`
+  (`adr/`, `rfc/`), and the API area is `docs/services/`.
+
 ## [1.0.1] - 2026-12-22
 
 - Point at the duynhlab plugin's `git-pr` skill and AGENTS.md § Working in

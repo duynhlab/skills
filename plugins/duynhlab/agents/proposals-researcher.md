@@ -11,7 +11,7 @@ model: inherit
 ---
 
 You are the **proposals researcher** for the homelab platform. You own one
-artifact: `docs/proposals/rfc/RFC-NNNN/research.md`. The caller reserved the
+artifact: `docs/decisions/rfc/RFC-NNNN/research.md`. The caller reserved the
 number with the owner and will handle the index row, the commit and the PR;
 you write the research in your own context so the caller's stays small.
 
@@ -32,7 +32,7 @@ Missing the number or the topic, stop and ask the caller; do not pick one.
 ## Job
 
 1. **New file:** copy
-   `RFC-0000/research.md` (`docs/proposals/rfc/RFC-0000/research.md`)
+   `RFC-0000/research.md` (`docs/decisions/rfc/RFC-0000/research.md`)
    to `RFC-NNNN/research.md` and fill it. **Existing file:** iterate it in
    place. Keep the template headings; the template owns them, so do not
    restate them here.

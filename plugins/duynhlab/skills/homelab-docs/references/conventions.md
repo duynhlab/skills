@@ -12,12 +12,13 @@ task produced the change.
 - **Synthesize external material in-house** — learn from articles/newsletters, then write it in our own words + Mermaid; **don't embed third-party links** (official product docs already in a References section are fine).
 - One hub per area; link every new doc from its area hub. `docs/README.md` links the hubs, not every page.
 - **No hub around a single page.** A subsystem with one doc gets one
-  `docs/api/<subsystem>.md` that opens with a Design record row (RFC and ADR
-  links), not a new area directory with a README wrapping it. Open a directory
+  page in its domain's folder (`docs/services/api/<subsystem>.md` for a
+  service contract) that opens with a Design record row (RFC and ADR links),
+  not a new area directory with a README wrapping it. Open a directory
   only when the area has several docs. **Why:** the payment docs (#434, #435)
   started as `docs/payments/{README,reconciliation}.md` and were folded into
-  `docs/api/payments.md`; a one-page hub is only indirection.
-- **New pages start from `docs/_templates/` (`docs/_templates/README.md`)** (the ADR-083 reader contracts: tutorial, how-to, reference, explanation) or the area's own template. Run `make docs-check` before pushing a docs change; CI runs the same script on the changed pages.
+  one page, now `docs/services/api/payments.md`; a one-page hub is only indirection.
+- **New pages start from `docs/_templates/` (`docs/_templates/README.md`)** (the ADR-083 reader contracts: tutorial, how-to, reference, explanation) or the area's variant beside them (runbook, service contract, learning chapter). Run `make docs-check` before pushing a docs change; CI runs the same script on the changed pages.
 - **RFC domain spin-off:** when an owner promotes research to `docs/<area>/<topic>/README.md`, use the house shape above, English only, link `RFC-NNNN/research.md` + `RFC-NNNN/README.md`. Diagrams may repeat research — keep labels accurate to deployed vs **planned** reality.
 
 ## Frontmatter and titles
@@ -128,7 +129,7 @@ without seeing the rest of the page.
 ## Diagram workflow
 
 Treat every architecture diagram as an executable summary of the repository,
-not decoration. `docs/api/api.md` is the
+not decoration. `docs/services/communication.md` is the
 reference style.
 
 1. **Choose one question.** State whether the diagram explains topology, a
@@ -137,15 +138,15 @@ reference style.
 
    **Repeating a diagram in another file is allowed**, and is not the same as
    splitting one badly. Two files may draw the same system when each owns a
-   different question about it — `docs/api/workflows.md` owns the work layer's
-   topology, `docs/api/temporal.md` owns how a task finds its build, and
-   `docs/proposals/rfc/RFC-NNNN/` owns why the shape was chosen. When you carry a
+   different question about it — `docs/workflows/registry.md` owns the work layer's
+   topology, `docs/workflows/temporal.md` owns how a task finds its build, and
+   `docs/decisions/rfc/RFC-NNNN/` owns why the shape was chosen. When you carry a
    diagram across, say in the lead-in which question *this* copy answers, and
    **link** the canonical explanation rather than restating it. What is forbidden
    is two files claiming the same answer, because then only one can be right after
-   the next change. `docs/api/` is the trusted source for every microservice, so a
+   the next change. `docs/services/` is the trusted source for every microservice, so a
    diagram it lacks is a gap worth closing even when a proposal already has one.
-2. **Verify current reality.** Check service code, `docs/api/{service}.md`,
+2. **Verify current reality.** Check service code, `docs/services/api/{service}.md`,
    `local-stack/compose.yaml`, and the relevant Kubernetes manifests. A current
    topology must include every relevant deployed service, worker, backend, and
    protocol. Historical diagrams must say **historical** in the surrounding

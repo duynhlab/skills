@@ -7,7 +7,7 @@ description: >-
   page clearer, shorter, or less AI-sounding, while verifying every claim
   against the manifests, the running cluster, and the owning record.
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Homelab docs
@@ -17,7 +17,7 @@ operators, service authors and AI agents: each section must scan in seconds,
 stand on its own when retrieved, and leave no unstated context.
 
 This skill owns how a page is written, edited and reviewed;
-ADR-090 (`docs/proposals/adr/ADR-090-homelab-docs-skill/README.md`)
+ADR-090 (`docs/decisions/adr/ADR-090-homelab-docs-skill/README.md`)
 records why it is a skill of its own. The rules it applies, and where
 they live:
 
@@ -53,7 +53,7 @@ the source beside the claim when the page records evidence:
 
 1. The manifests: `kubernetes/**`, `local-stack/**`, `terraform/**`, and a
    running Kind or local-stack when the claim is about runtime behaviour.
-2. `docs/api/` (`docs/api/README.md`) for routes, payloads and
+2. `docs/services/` (`docs/services/README.md`) for routes, payloads and
    service ownership. It is normative; service READMEs are not.
 3. `CHANGELOG.md` and merged PRs for what shipped and when.
 4. RFCs and ADRs **by status**. `Accepted` is a decision, not a deployment;

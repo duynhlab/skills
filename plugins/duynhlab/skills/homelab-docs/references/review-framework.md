@@ -25,7 +25,7 @@ Leave clear, correct prose unchanged.
   controller's internals?
 - Do upstream claims (versions, defaults, limits) have a Context7 or official
   source?
-- Does `docs/api/` still agree when the page touches a contract?
+- Does `docs/services/` still agree when the page touches a contract?
 
 **Blockers:** a wrong or unverified command, a planned thing described as
 deployed, a page that contradicts its manifest, a secret or password in a

@@ -6,6 +6,14 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-24
+
+- Follow the refiled docs: the area templates (runbook, service contract,
+  learning chapters) are in `docs/_templates/` with the generic ones, service
+  contracts are `docs/services/api/<service>.md` with the shared rules in
+  `docs/services/communication.md`, the workflow pages are under
+  `docs/workflows/`, and design records under `docs/decisions/`.
+
 ## [1.5.0] - 2026-12-24
 
 - Conventions: pages are read by section (descriptive headings, no

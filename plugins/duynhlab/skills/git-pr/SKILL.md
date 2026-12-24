@@ -132,7 +132,7 @@ Fill in the repository's `.github/pull_request_template.md`. In homelab:
 - **Tradeoffs.** State what was chosen over what, scope limits, follow-ups,
   and breaking or preserved behavior, only when they matter to review.
   "None" is a valid answer. A tradeoff the ADR did not settle also goes on
-  its tracking issue (homelab `docs/proposals/adr/README.md` § Working log).
+  its tracking issue (homelab `docs/decisions/adr/README.md` § Working log).
 - **Gate.** State only the checks that ran, as counts and outcomes. Name
   failures and skipped steps. Never paste a secret.
 

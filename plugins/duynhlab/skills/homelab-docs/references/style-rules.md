@@ -42,7 +42,7 @@ page.
 | wave | One Flux Kustomization in the `dependsOn` chain |
 | pooler | The connection pooler in front of a CNPG cluster (PgDog on `product-db`) |
 | DR replica | The `product-db-replica` cluster; off on Kind by local patch |
-| contract | The normative API description in `docs/api/`; code and manifests are evidence |
+| contract | The normative API description in `docs/services/`; code and manifests are evidence |
 
 ## Current state and records
 
@@ -93,7 +93,7 @@ is not.
   `sql`, `yaml`, `mermaid`.
 - Descriptive link text; never `here` or a bare URL in prose.
 - Relative links inside the repository, so CI can check them. Link
-  `docs/api/` for a contract and the owning RFC or ADR for a decision;
+  `docs/services/` for a contract and the owning RFC or ADR for a decision;
   official product docs go in § References. Check that a `#anchor` exists.
 - GitHub alerts (`> [!NOTE]`, `> [!WARNING]`) only for a deviation from
   expected behaviour or a state-changing command
