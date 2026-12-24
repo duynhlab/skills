@@ -105,7 +105,7 @@ class TestGenerate(unittest.TestCase):
         ir["nodes"].append({"id": "p", "label": "search (planned)", "role": "service", "layer": "apps",
                             "parent": "f_apps", "status": "planned"})
         ir["edges"].append({"id": "e6", "source": "gw", "target": "p", "type": "traffic",
-                            "status": "planned", "label": "planned route"})
+                            "status": "planned", "label": "route (planned)"})
         cells = _cells(generate.build(ir))
         self.assertIn("dashed=1", cells["p"].get("style"))
         self.assertIn("dashed=1", cells["e6"].get("style"))
@@ -120,6 +120,120 @@ class TestGenerate(unittest.TestCase):
         with self.assertRaises(generate.IRError) as cm:
             generate.build(ir)
         self.assertIn("house.planned_label", [p[0] for p in cm.exception.problems])
+
+    def _problems(self, ir) -> list[str]:
+        try:
+            generate.build(ir)
+        except generate.IRError as e:
+            return [p[0] for p in e.problems]
+        return []
+
+    def test_reference_status_needs_its_own_word(self):
+        # status: reference (research stage, diagram workflow step 2) is drawn dashed and
+        # must say 'reference'; saying only 'planned' is the wrong lifecycle word.
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        cells = _cells(generate.build(ir))
+        self.assertIn("dashed=1", cells[ir["nodes"][2]["id"]].get("style"))
+        ir["nodes"][2]["label"] = ir["nodes"][2]["label"].replace("reference", "planned")
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_planned_status_no_longer_accepts_reference(self):
+        ir = _ir()
+        ir["nodes"][2]["status"] = "planned"
+        ir["nodes"][2]["label"] += " · reference"
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_incidental_use_is_not_the_marker(self):
+        cases = {"Unplanned outage": "planned", "User preferences": "reference",
+                 "Reference data": "reference", "Foreign key reference": "reference",
+                 "reference_id": "reference", "reference123": "reference"}
+        for label, status in cases.items():
+            ir = _ir()
+            ir["nodes"][2]["status"] = status
+            ir["nodes"][2]["label"] = label
+            self.assertIn("house.planned_label", self._problems(ir), label)
+
+    def test_marker_forms_accepted(self):
+        for label in ("relay · reference", "fetch (reference)", "topic\nreference"):
+            ir = _ir()
+            ir["nodes"][2]["status"] = "reference"
+            ir["nodes"][2]["label"] = label
+            self.assertEqual(self._problems(ir), [], label)
+
+    def test_mixed_markers_rejected(self):
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] = "relay · planned · reference"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+        ir = _ir()
+        ir["edges"][0]["status"] = "planned"
+        ir["edges"][0]["label"] = "produce (planned) (reference)"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+
+    def test_protocol_only_reference_edge_has_no_marker(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0].pop("label", None)
+        ir["edges"][0]["protocol"] = "Kafka"
+        self.assertIn("house.planned_label", self._problems(ir))
+
+    def test_reference_legend_override(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (reference)"
+        ir["diagram"]["legend"] = {"edges": {"reference": "research path"}}
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-reference-text"].get("value"), "research path")
+
+    def test_reference_edge_needs_label_and_word(self):
+        ir = _ir()
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (planned)"
+        self.assertIn("house.planned_label", self._problems(ir))
+        ir["edges"][0]["label"] = "produce (reference)"
+        cells = _cells(generate.build(ir))
+        st = cells[ir["edges"][0]["id"]].get("style")
+        self.assertIn("dashed=1", st)
+        self.assertNotIn("flowAnimation", st)
+
+    def test_lifecycle_research_rejects_planned(self):
+        ir = _ir()
+        ir["diagram"]["lifecycle"] = "research"
+        ir["nodes"][2]["status"] = "planned"
+        ir["nodes"][2]["label"] += " · planned"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] = ir["nodes"][2]["label"].replace("planned", "reference")
+        self.assertEqual(self._problems(ir), [])
+
+    def test_lifecycle_accepted_rejects_reference(self):
+        ir = _ir()
+        ir["diagram"]["lifecycle"] = "accepted"
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        self.assertIn("house.lifecycle_word", self._problems(ir))
+
+    def test_legend_names_reference_and_keeps_planned_default(self):
+        ir = _ir()
+        ir["nodes"][2]["status"] = "reference"
+        ir["nodes"][2]["label"] += " · reference"
+        ir["edges"][0]["status"] = "reference"
+        ir["edges"][0]["label"] = "produce (reference)"
+        cells = _cells(generate.build(ir))
+        self.assertIn("legend-role-reference", cells)
+        self.assertIn("legend-edge-reference", cells)
+        self.assertEqual(cells["legend-edge-reference-text"].get("value"), "reference path (dashed)")
+        self.assertIn("dashed=1", cells["legend-role-reference"].get("style"))
+        ir = _ir()
+        ir["edges"][0]["status"] = "planned"
+        ir["edges"][0]["label"] = "produce (planned)"
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-planned-text"].get("value"), "planned path (dashed)")
+        ir["diagram"]["legend"] = {"edges": {"planned": "planned hop"}}
+        cells = _cells(generate.build(ir))
+        self.assertEqual(cells["legend-edge-planned-text"].get("value"), "planned hop")
 
     def test_rejects_dangling_edge(self):
         ir = _ir()

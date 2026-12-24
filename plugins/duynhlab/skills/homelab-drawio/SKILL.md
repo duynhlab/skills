@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # homelab-drawio
@@ -62,8 +62,12 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
      [AGENTS.md § Working in this repo](https://github.com/duynhlab/homelab/blob/main/AGENTS.md#working-in-this-repo)).
    - [`references/domains.md`](references/domains.md) says, per area, where to
      look and what is easy to get wrong.
-   - Anything not deployed is `status: planned`: the generator dashes it and
-     refuses a label without the word.
+   - Anything not deployed takes the status of its design record (the
+     [diagram workflow](../homelab-docs/references/conventions.md#diagram-workflow)'s
+     record-state table): `status: planned` once the record is accepted,
+     `status: reference` while it is research. The generator dashes both and
+     refuses a label without that status's own word. `diagram.lifecycle:
+     research` (or `accepted`) also refuses the other word in that view.
    - Record what you checked in the IR's header comment.
 3. **Plan it as an IR.** Write `docs/<domain>/diagrams/<name>.ir.yaml` (each
    domain keeps its own diagrams: `platform`, `services`, `networking`,
@@ -188,9 +192,13 @@ skill-creator format; they are a judgement aid, not a gate.
   - Grouping frames and concept boxes stay plain.
   - Never invent or counterfeit a vendor mark.
   - The catalogue covers deployed products and explicitly labelled RFC/ADR candidates; a logo never establishes adoption.
-- **Planned = dashed + the word "planned".** The generator refuses a planned
-  node or edge without the word. `validate_house.py` errors on a planned-styled
-  box that omits it, and warns on the word without the dash.
+- **Not deployed = dashed + its marker.** `status: planned` carries the
+  marker "planned", `status: reference` the marker "reference", as its own
+  segment of a line (`relay · reference`, `search (planned)`); prose such as
+  "planned route" or "Reference data" is not a marker. The generator refuses a
+  node or edge without its marker or with both. `validate_house.py`, which has
+  no IR, errors on a dashed slate box with neither marker or with both, and
+  warns on a marker without the dash.
 - **Architecture rules are declared, never assumed.** Only the rules an IR lists
   under `tests` run. A common best practice becomes a rule here when an ADR says
   so.

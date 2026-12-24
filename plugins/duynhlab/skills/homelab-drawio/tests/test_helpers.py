@@ -324,7 +324,42 @@ class TestValidateHouse(unittest.TestCase):
             '<mxCell id="p" value="checkout-worker" style="dashed=1;strokeColor=#64748B;fillColor=#FFFFFF;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="0" y="140" width="120" height="40" as="geometry"/></mxCell>\n<mxCell id="lg" value="Legend"',
         )
         errors, _ = self._errs(text)
-        self.assertTrue(any("omits 'planned'" in e for e in errors))
+        self.assertTrue(any("neither 'planned' nor 'reference'" in e for e in errors))
+
+    def _dashed(self, label: str) -> str:
+        return CLEAN.replace(
+            '<mxCell id="lg" value="Legend"',
+            f'<mxCell id="p" value="{label}" style="dashed=1;strokeColor=#64748B;fillColor=#FFFFFF;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="0" y="140" width="120" height="40" as="geometry"/></mxCell>\n<mxCell id="lg" value="Legend"',
+        )
+
+    def test_word_inside_another_word_is_not_the_marker(self):
+        # 'Unplanned' and 'preferences' contain the words but do not say them.
+        for label in ("Unplanned outage", "User preferences", "Reference data", "Foreign key reference"):
+            errors, _ = self._errs(self._dashed(label))
+            self.assertTrue(any("neither 'planned' nor 'reference'" in e for e in errors), label)
+
+    def test_mixed_markers_error(self):
+        errors, _ = self._errs(self._dashed("relay · planned · reference"))
+        self.assertTrue(any("both 'planned' and 'reference'" in e for e in errors))
+
+    def test_marker_after_html_line_break(self):
+        errors, _ = self._errs(self._dashed("&lt;b&gt;topic&lt;/b&gt;&lt;br&gt;reference"))
+        self.assertEqual(errors, [])
+
+    def test_undashed_word_warning_names_the_word_found(self):
+        text = CLEAN.replace('value="Legend"', 'value="Legend"', 1).replace(
+            '<mxCell id="lg" value="Legend"',
+            '<mxCell id="p" value="relay · reference" style="rounded=1;strokeColor=#0891B2;fillColor=#CFFAFE;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="0" y="140" width="120" height="40" as="geometry"/></mxCell>\n<mxCell id="lg" value="Legend"')
+        _, warnings = self._errs(text)
+        self.assertTrue(any("says 'reference' but the cell is not dashed" in w for w in warnings))
+
+    def test_reference_style_with_word(self):
+        text = CLEAN.replace(
+            '<mxCell id="lg" value="Legend"',
+            '<mxCell id="p" value="checkout-worker · reference" style="dashed=1;strokeColor=#64748B;fillColor=#FFFFFF;fontFamily=Helvetica;" vertex="1" parent="1"><mxGeometry x="0" y="140" width="120" height="40" as="geometry"/></mxCell>\n<mxCell id="lg" value="Legend"',
+        )
+        errors, _ = self._errs(text)
+        self.assertEqual(errors, [])
 
     def test_planned_legend_is_not_flagged(self):
         # A legend that lists 'planned' as a role must not be forced dashed.

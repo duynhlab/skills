@@ -6,6 +6,23 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
+- `status: reference` for nodes and edges: not deployed, and the design is
+  still in research. Drawn like `planned`, with its own legend line; the label
+  must say `reference`, as a `planned` one must say `planned`.
+- The lifecycle word must be a marker, its own segment of a line
+  (`relay · reference`, `search (planned)`, or a line that is only the word);
+  prose such as `planned route` or `Reference data` is not one, and a label
+  carrying both markers is an error. `validate_house.py` reads the HTML label
+  line by line and names the marker it found.
+- `diagram.lifecycle: research | accepted` refuses the other lifecycle's word
+  in a view (`house.lifecycle_word`).
+- Icon catalogue: Apache Kafka and Strimzi (`assets/icons/kafka.png`,
+  `strimzi.png`), labelled RFC-0035 candidates.
+- Tests for all of it; SKILL.md and the references name both statuses and
+  point at the diagram workflow's record-state table.
+
 ## [1.3.0] - 2026-12-24
 
 - `scripts/check_all.py` takes the project root from `DOCS_ROOT` (default:
