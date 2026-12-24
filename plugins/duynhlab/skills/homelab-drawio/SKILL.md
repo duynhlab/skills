@@ -10,7 +10,7 @@ description: >-
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # homelab-drawio
@@ -58,17 +58,17 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
 2. **Verify deployed reality.** A diagram is an executable summary of the repo,
    not decoration.
    - Cross-check every box and edge against the manifests and
-     `docs/api/` (`docs/api/README.md`), the API source of truth (see
+     `docs/services/` (`docs/services/README.md`), the API source of truth (see
      [AGENTS.md § Working in this repo](https://github.com/duynhlab/homelab/blob/main/AGENTS.md#working-in-this-repo)).
    - [`references/domains.md`](references/domains.md) says, per area, where to
      look and what is easy to get wrong.
    - Anything not deployed is `status: planned`: the generator dashes it and
      refuses a label without the word.
    - Record what you checked in the IR's header comment.
-3. **Plan it as an IR.** Write `docs/architecture/<domain>/<name>.ir.yaml` (one
-   directory per domain: `platform`, `observability`, `databases`, `security`,
-   `workflows`, …) beside where the
-   `.drawio` will live. It holds:
+3. **Plan it as an IR.** Write `docs/<domain>/diagrams/<name>.ir.yaml` (each
+   domain keeps its own diagrams: `platform`, `services`, `networking`,
+   `databases/postgresql`, `security`, `observability`, `workflows`, …) beside
+   where the `.drawio` will live. It holds:
    - the question and level;
    - ordered `layers` (top of the canvas first), or for a sequence view the
      participants in left-to-right order, the messages in time order and the
@@ -87,21 +87,21 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    [`references/icons.md`](references/icons.md).
 4. **Generate.** Run `python3 scripts/doctor.py` once, then:
    ```bash
-   python3 scripts/generate.py docs/architecture/<domain>/<name>.ir.yaml     # writes <name>.drawio
+   python3 scripts/generate.py docs/<domain>/diagrams/<name>.ir.yaml     # writes <name>.drawio
    ```
 5. **Validate.**
    ```bash
-   python3 scripts/validate.py docs/architecture/<domain>/<name>.drawio --ir docs/architecture/<domain>/<name>.ir.yaml
+   python3 scripts/validate.py docs/<domain>/diagrams/<name>.drawio --ir docs/<domain>/diagrams/<name>.ir.yaml
    ```
    Fix every ERROR. Read each WARN and either fix it or be able to say why it
    stays; crossings are the WARN most worth reducing. A new diagram passes
    `--strict`. An existing one may not carry more warnings than its entry in
-   `docs/architecture/validate-baseline.json`; after reducing them, lower the
+   `docs/platform/architecture/validate-baseline.json`; after reducing them, lower the
    entry with `scripts/check_all.py --update` in the same PR. The gates and the finding
    format are in [`references/quality-gates.md`](references/quality-gates.md).
 6. **Export and look.**
    ```bash
-   python3 scripts/export.py docs/architecture/<domain>/<name>.drawio --png --png-dir docs/architecture/<domain>/img
+   python3 scripts/export.py docs/<domain>/diagrams/<name>.drawio --png --png-dir docs/<domain>/diagrams/img
    ```
    Then **open the PNG** and walk the review checklist in
    [`diagram-types.md`](references/diagram-types.md#review-it-before-you-export)
@@ -119,12 +119,13 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    one-line lead-in saying which question this copy answers (and, beside a Mermaid
    map of the same question, what it adds). The caption is only the source link:
    ```markdown
-   [![…](../architecture/{domain}/{name}.svg)](../architecture/{domain}/{name}.svg)
+   [![…](diagrams/{name}.svg)](diagrams/{name}.svg)
 
-   Source: [`{domain}/{name}.drawio`](../architecture/{domain}/{name}.drawio) · [PNG](../architecture/{domain}/img/{name}.png)
+   Source: [`{domain}/{name}.drawio`](diagrams/{name}.drawio) · [PNG](diagrams/img/{name}.png)
    ```
-   Commit the `.ir.yaml`, the `.drawio`, the SVG and the PNG together, and add the
-   row to `docs/architecture/README.md`.
+   The paths are as written from a page at the top of the diagram's domain
+   folder. Commit the `.ir.yaml`, the `.drawio`, the SVG and the PNG together,
+   and add the row to `docs/platform/architecture/README.md`.
 
 **A `.drawio` without an IR** is hand-drawn, or needs geometry the IR cannot
 express. Edit it in place (house style: [`references/house-style.md`](references/house-style.md);
@@ -150,7 +151,7 @@ the project from `DOCS_ROOT`, else the current directory.
 |---|---|
 | `scripts/doctor.py [--adding-icon]` | Preflight. Required: `drawio` (wrapped in `xvfb-run -a` without a display, `--no-sandbox` as root), Graphviz `dot`, PyYAML and jsonschema. Optional: Pillow for PNG quantizing, ImageMagick + `rsvg-convert` when adding icons. Also reports which font renders Helvetica. Install hints follow the OS |
 | `scripts/generate.py <ir> [-o <drawio>] [--check]` | IR → `.drawio`, deterministic: top-down, or a sequence view (`scripts/sequence.py`) for `question: sequence`. `--check` exits 1 when the file on disk is stale |
-| `scripts/check_all.py [--update]` | Every committed diagram: the `.drawio` matches its IR byte for byte, no ERROR, and warnings within the baseline ratchet (`--update` rewrites it). CI runs it |
+| `scripts/check_all.py [--update]` | Every committed diagram (each `docs/**/*.ir.yaml`): the `.drawio` matches its IR byte for byte, no ERROR, and warnings within the baseline ratchet (`--update` rewrites it). CI runs it |
 | `scripts/validate.py <drawio> [--ir <ir>] [--json] [--strict]` | The quality gates: house, structural, connectivity, geometry, typography, architecture. Findings as `{severity, rule_id, objects, message, fix}` |
 | `scripts/validate_house.py <file> [--strict]` | House rules alone. `validate.py` runs them as its first gate |
 | `scripts/icon_style.py style <name> --role <role>` | A paste-ready logo style for hand-drawn boxes (`dashed=1` added for `planned`) |

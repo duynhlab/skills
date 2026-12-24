@@ -7,7 +7,7 @@ Use when bringing up the Kind cluster, running the Kind E2E audit or verifying a
 3. Count the Flux Kustomizations on the running cluster. Wait until every one is Ready and record the Ready count against the live total (**principle-measure-then-claim**).
 4. Run `make seed` before any saga or checkout test.
 5. If the audit includes browser rows, trust the homelab CA in the browser store after bring-up and before running those rows.
-6. Follow homelab `docs/platform/kind-e2e-audit.md` and run `make e2e GATE=kind` (**principle-verify-the-real-thing**).
+6. Follow homelab `docs/reliability/kind-e2e-audit.md` and run `make e2e GATE=kind` (**principle-verify-the-real-thing**).
 7. Record the rows passed and total rows, with evidence for each failure.
    Gate on functional evidence (data flowing, clean logs, the right images);
    an alert soak is not a gate on a cluster this short-lived. Note a skipped

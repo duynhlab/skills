@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check every committed diagram against its IR and the quality gates.
 
-For each docs/architecture/**/*.ir.yaml:
+For each docs/**/*.ir.yaml (a domain keeps its diagrams in
+docs/<domain>/diagrams/):
   * the committed .drawio must be exactly what the IR generates (no hand edits,
     no forgotten regeneration);
   * validate.py must report no ERROR;
@@ -10,6 +11,8 @@ For each docs/architecture/**/*.ir.yaml:
 
 The baseline is a ratchet: it records the warnings committed diagrams carry
 today, so CI holds the line without forcing every old diagram to --strict.
+It is docs/platform/architecture/validate-baseline.json, beside the index of
+all diagrams.
 After reducing warnings, lower the baseline with --update in the same PR.
 
 Usage: check_all.py [--root <repo>] [--update]
@@ -28,12 +31,12 @@ sys.path.insert(0, HERE)
 import generate  # noqa: E402
 import validate  # noqa: E402
 
-BASELINE = "docs/architecture/validate-baseline.json"
+BASELINE = "docs/platform/architecture/validate-baseline.json"
 
 
 def check(root: str) -> tuple[list[str], dict[str, int]]:
     problems, counts = [], {}
-    for ir in sorted(glob.glob(os.path.join(root, "docs/architecture/**/*.ir.yaml"), recursive=True)):
+    for ir in sorted(glob.glob(os.path.join(root, "docs/**/*.ir.yaml"), recursive=True)):
         rel = os.path.relpath(ir, root)
         drawio = ir[: -len(".ir.yaml")] + ".drawio"
         try:
@@ -64,6 +67,7 @@ def main() -> int:
     problems, counts = check(a.root)
     path = os.path.join(a.root, BASELINE)
     if a.update:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(counts, fh, indent=2, sort_keys=True)
             fh.write("\n")

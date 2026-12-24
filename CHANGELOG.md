@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.12.0] - Unreleased
+
+### Changed
+
+- Every docs path the skills, runbooks and the `proposals-researcher` agent
+  name follows the refiled docs: guides by domain (`docs/services/`,
+  `docs/ci-cd/`, `docs/reliability/`, `docs/workflows/`), design records in
+  `docs/decisions/`, every template in `docs/_templates/`, and each domain's
+  diagrams in `docs/<domain>/diagrams/`.
+
+### Fixed
+
+- `homelab-drawio`: `check_all.py` looked for diagrams under
+  `docs/architecture/`, which no longer exists, and so checked none. It now
+  checks every `docs/**/*.ir.yaml` and reads the warning baseline from
+  `docs/platform/architecture/validate-baseline.json`.
+
 ## [0.11.0] - Unreleased
 
 ### Added

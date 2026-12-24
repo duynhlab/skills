@@ -6,6 +6,18 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+- Follow the refiled docs: a domain keeps its diagrams in
+  `docs/<domain>/diagrams/`, so `scripts/check_all.py` checks every
+  `docs/**/*.ir.yaml` (it looked only under `docs/architecture/`, which is
+  gone, and so checked nothing). The warning baseline is
+  `docs/platform/architecture/validate-baseline.json`, beside the diagram
+  index; `--update` creates its folder when it is missing.
+- SKILL.md, the references and the evals give commands and save paths as
+  `docs/<domain>/diagrams/<name>`, and the embed snippet links
+  `diagrams/<name>.svg` from a page in the same domain.
+
 ## [1.2.2] - 2026-12-24
 
 - Embed a diagram with Markdown image syntax: the docs site does not render
