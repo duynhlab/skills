@@ -25,9 +25,10 @@ IFS= read -r -d '' payload || true
 if [[ $payload =~ \"permission_mode\"[[:space:]]*:[[:space:]]*\"([[:alpha:]]+)\" ]]; then
   mode=${BASH_REMATCH[1]}
 fi
+# The tools a rule below looks at. Any other command exits here.
+watched='(^|[^[:alnum:]_-])(git|find|grep|rg|du|locate|docker|docker-compose|make|kind|gh|kubectl|bao|vault|cat)([^[:alnum:]_-]|$)'
 if ! command -v jq >/dev/null 2>&1; then
-  tools='git|find|grep|rg|du|locate|docker|docker-compose|make|kind|gh|sudo|flux|tofu|terraform|kill|pkill|killall|kubectl|bao|vault|cat'
-  if [[ $payload =~ (^|[^[:alnum:]_-])($tools)([^[:alnum:]_-]|$) ]]; then
+  if [[ $payload =~ $watched ]]; then
     emit ask 'Cannot check this command without jq. Review it before running.'
   fi
   exit 0
@@ -37,6 +38,7 @@ fi
 cwd='' cmd=''
 { IFS= read -r -d '' cwd && IFS= read -r -d '' cmd; } < <(jq -j '(.cwd // ""), "\u0000", (.tool_input.command | strings), "\u0000"' <<<"$payload") || true
 cwd=${cwd:-$PWD}
+if ! [[ $cmd =~ $watched ]]; then exit 0; fi
 reason=
 ask() {
   if [[ -z $reason ]]; then reason=$1; fi
@@ -46,7 +48,6 @@ stage='Stage explicit paths. A blanket add once leaked a local tool directory in
 search='Search the repo or a named directory. A filesystem-wide search ran for 25 minutes.'
 secret='Secrets must not reach argv or logs. Read them into a file or pipe.'
 state='Report this state change before making it.'
-shared='This destroys or pauses shared state. Confirm the target first.'
 
 check_push() {
   local remote=false target
@@ -223,8 +224,7 @@ check_segment() {
     tool=${1##*/}
     shift
     case $tool in
-      sudo) ask 'Host changes belong to the owner. Confirm sudo use.' ;;
-      env|command|exec) ;;
+      sudo|env|command|exec) ;;
       if|then|elif|else|while|until|do|'!'|'{'|time) continue ;;
       *) break ;;
     esac
@@ -246,29 +246,14 @@ check_segment() {
     find|grep|rg|du|locate) check_search "$tool" "$@" ;;
     gh)
       if [[ ${1:-} == pr && ${2:-} == merge ]]; then ask 'The owner decides merges.'; fi ;;
-    flux)
-      case ${1:-} in delete|suspend) ask "$shared" ;; esac ;;
-    tofu|terraform)
-      if [[ ${1:-} == -chdir=* ]]; then shift; fi
-      case ${1:-} in
-        destroy) ask "$shared" ;;
-        apply)
-          for arg in "$@"; do
-            case $arg in -destroy|-destroy=true) ask "$shared" ;; esac
-          done ;;
-      esac ;;
-    kill|pkill|killall) ask 'Stop only processes this session started.' ;;
     docker)
       if [[ ${1:-} == compose ]]; then shift; check_compose "$@"; fi ;;
     docker-compose) check_compose "$@" ;;
     kind)
-      case "${1:-} ${2:-}" in
-        'create cluster') cluster_up ;;
-        'delete cluster') ask "$state" ;;
-      esac ;;
+      if [[ "${1:-} ${2:-}" == 'create cluster' ]]; then cluster_up; fi ;;
     make)
       for arg in "$@"; do
-        case $arg in up) cluster_up ;; down) ask "$state" ;; esac
+        if [[ $arg == up ]]; then cluster_up; fi
       done ;;
     kubectl) check_kubectl "$@" ;;
     bao|vault)

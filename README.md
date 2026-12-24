@@ -30,6 +30,9 @@ flowchart TD
 
 ## Known limits
 
+- The guard looks only at `git`, `find`, `grep`, `rg`, `du`, `locate`,
+  `docker`, `kind`, `make`, `gh`, `kubectl`, `bao`, `vault` and `cat`; any
+  other command exits before it is parsed.
 - The guard runs on bash 3.2 (macOS) and later. In a `bypassPermissions`
   session it only denies: its asks are dropped, so the owner is never
   prompted.
