@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0] - Unreleased
+
+### Changed
+
+- The guard keeps only what no other layer catches: blanket `git add` and
+  `commit -a`, pushes to `main`, searches from `/` and two stacks at once
+  (deny); `git commit` without `--author`, `gh pr merge`, `compose down -v`
+  and secret reads (ask). It no longer asks for `sudo`, `kill`, `make down`,
+  `kind delete cluster`, `flux delete/suspend` or Terraform destroys: the
+  runbooks and principles cover them, and auto mode has its own rules for
+  Terraform and Flux.
+- A command that names none of the watched tools exits before the parser.
+
 ## [0.8.0] - Unreleased
 
 ### Fixed
