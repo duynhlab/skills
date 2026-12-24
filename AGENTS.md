@@ -13,6 +13,8 @@ plugins/duynhlab/
   hooks/                            # session-start.sh, guard.sh, hook configs
   .mcp.json                         # the knowledge-base MCP server, per checkout
   skills/platform-mode/             # the router, loaded at session start
+  skills/homelab-*/                 # docs, proposals and Draw.io skills (pages live in knowledge-base)
+  agents/                           # comment-reviewer, proposals-researcher
   evals/router-*/                   # routing evals: prompt + tool_used graders
 scripts/check.sh                    # the gate CI runs
 scripts/test-guard.sh               # table tests for the guard hook

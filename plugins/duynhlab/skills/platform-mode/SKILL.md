@@ -110,14 +110,17 @@ Skills at `../<name>/SKILL.md`. Read the one the task names before planning or a
 - **go-testing**: writing tests; the gauntlet before any Go PR.
 - **go-telemetry**: a log, metric, span, event or label changes.
 - **pkg-release**: changing or releasing a `pkg` module, bumping it in services.
+- **homelab-docs**: writing, editing or reviewing a page under `docs/`.
+- **homelab-proposals**: an RFC or ADR, from research to closing; delegates
+  research to the `proposals-researcher` agent.
+- **homelab-drawio**: a Draw.io diagram, from a typed model to the exports.
 - **no-comments**: review the comments a change added (run by hand; spawns the
   `comment-reviewer` agent).
 - **reflect**: the owner corrected how work was done, or asked to remember a
   lesson: file it as a rule in the right home (run by hand).
 
-Repository skills stay in their repository: homelab keeps
-`homelab-docs`, `homelab-drawio`, `homelab-proposals` and
-`homelab-troubleshooting` under `.agents/skills/`. Use them when working there.
+A skill that works on one repository stays there: homelab keeps
+`homelab-troubleshooting` under `.agents/skills/`. Use it when working there.
 
 ## Guard hook
 
