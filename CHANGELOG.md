@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.11.0] - Unreleased
+
+### Added
+
+- The docs skills come from homelab: `homelab-docs`, `homelab-proposals` and
+  `homelab-drawio`, with the `proposals-researcher` agent. They are on
+  wherever the plugin is, so the knowledge-base repository, which now owns
+  the pages, and homelab both have them without a copy in either.
+  `homelab-troubleshooting` stays in homelab.
+- `homelab-drawio` no longer assumes it sits inside the project: the scripts
+  take diagram paths from the project root, and `check_all.py` and the tests
+  that read committed diagrams take the project from `DOCS_ROOT`, else the
+  current directory. Those tests skip when no project is named.
+
+### Changed
+
+- The account-id scan in `scripts/check.sh` ignores twelve digits that sit
+  inside a hex string: an icon checksum tripped it.
+
 ## [0.10.0] - Unreleased
 
 ### Added

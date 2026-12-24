@@ -87,7 +87,8 @@ scan() {
   [[ -z "$hits" ]] || err "$label:"$'\n'"$hits"
 }
 scan "email address" '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' '@(example\.(com|org)|users\.noreply\.github\.com)|git@github\.com'
-scan "12-digit cloud account id" '(^|[^0-9])[0-9]{12}([^0-9]|$)' '123456789012'
+# Hex neighbours are excluded: a run of twelve digits inside a checksum is not an id.
+scan "12-digit cloud account id" '(^|[^0-9a-f])[0-9]{12}([^0-9a-f]|$)' '123456789012'
 scan "private IP outside 10.0.0.0/16" '(^|[^0-9.])(10\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]+\.[0-9]+' '10\.0\.[0-9]+\.[0-9]+'
 if git ls-files --error-unmatch .leak-patterns >/dev/null 2>&1; then
   err ".leak-patterns is tracked; it must stay local (git rm --cached .leak-patterns)"
