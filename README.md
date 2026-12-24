@@ -24,12 +24,15 @@ flowchart TD
   D --> G["guard.sh checks every Bash command"]
   RB --> G
   G -- "deny + safe alternative" --> A["Take the alternative"]
-  G -- "ask" --> O["Owner decides"]
+  G -- "ask (dropped in bypassPermissions)" --> O["Owner decides"]
   G -- "allow" --> X["Command runs"]
 ```
 
 ## Known limits
 
+- The guard runs on bash 3.2 (macOS) and later. In a `bypassPermissions`
+  session it only denies: its asks are dropped, so the owner is never
+  prompted.
 - The guard skips heredoc bodies as data, so a `$(...)` inside an unquoted
   heredoc is not checked.
 

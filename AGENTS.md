@@ -34,6 +34,9 @@ scripts/test-guard.sh               # table tests for the guard hook
 - A new skill is listed in the platform-mode router, or the check fails.
 - Every guard rule has test rows in `scripts/test-guard.sh` and names the
   safe alternative when it denies.
+- The guard must run on bash 3.2, the bash macOS ships: no `mapfile`,
+  `[[ -v ]]`, `declare -A`, `${x,,}`, and no bare `"${array[@]}"` that can
+  be empty under `set -u`. CI runs the guard tests under bash 3.2.
 - Bump `version` in the plugin manifest and add a `CHANGELOG.md` entry: patch for wording, minor for a new skill, runbook
   or rule, major for a changed contract.
 - This repository is public: no personal names, emails, hostnames, account
