@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.13.0] - Unreleased
+
+### Added
+
+- `homelab-drawio` 1.4.0: `status: reference` marks a node or edge that is not
+  deployed and whose design is still research, drawn dashed like `planned`
+  with its own legend line. The lifecycle word must stand as a marker, its own
+  segment of a label line, and `diagram.lifecycle` refuses the other
+  lifecycle's word in a view.
+- `homelab-drawio` icon catalogue: Apache Kafka and Strimzi.
+
 ## [0.12.0] - Unreleased
 
 ### Changed
