@@ -67,6 +67,8 @@ done < <(grep -oE 'runbooks/[a-z0-9-]+\.md' <<<"$refs" | sort -u)
 while IFS=: read -r file target; do
   path="${target%%#*}"
   [[ -z "$path" ]] && continue
+  # A target with a {placeholder} is a template line, not a link.
+  [[ "$path" == *"{"* ]] && continue
   [[ -e "$(dirname "$file")/$path" ]] || err "$file: broken link $target"
 done < <(git grep --untracked -oIE '\]\([^)#: ]+(#[^)]*)?\)' -- '*.md' | sed -E 's/\]\(([^)]*)\)$/\1/; s/:\]\(/:/')
 

@@ -18,6 +18,8 @@
 
 - The account-id scan in `scripts/check.sh` ignores twelve digits that sit
   inside a hex string: an icon checksum tripped it.
+- The link check skips a target that holds a `{placeholder}`: the skills show
+  link templates.
 
 ## [0.10.0] - Unreleased
 
