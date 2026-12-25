@@ -64,7 +64,8 @@ its own `worktrunk` skill; this skill states only the duynhlab rules.
 Worktrees isolate tracked files only. In homelab they share `.git`, the
 container runtime, the single Kind cluster, and local-stack's container names and ports.
 Run `make up`, `make e2e`, or `docker compose up` from one worktree at a time;
-`make validate` and `make docs-check` are safe to run in parallel worktrees.
+`make validate` is safe to run in parallel worktrees, and so is
+`npm run docs:check` in worktrees of the docs repository.
 
 ## Never discard uncommitted work
 

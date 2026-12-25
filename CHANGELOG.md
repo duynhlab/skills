@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.1] - Unreleased
+
+### Fixed
+
+- Skills, runbooks and the `proposals-researcher` agent no longer say the
+  pages are in `homelab`: `go-api-contract`, `git-pr`, `git-worktrees`,
+  `platform-mode` and its `change-go`, `incident`, `kind-bringup` and
+  `release-train` runbooks, `homelab-drawio` 1.4.1 and `homelab-proposals`
+  1.0.4 name the docs repository for editing a page and the docs site for
+  reading one. `git-worktrees` drops `make docs-check`, which `homelab` no
+  longer has, for `npm run docs:check` in the docs repository.
+
 ## [0.14.0] - Unreleased
 
 ### Changed

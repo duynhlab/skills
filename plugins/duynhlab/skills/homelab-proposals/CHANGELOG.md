@@ -6,6 +6,12 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-25
+
+- Says where things live now: `docs/decisions/` is in the docs repository,
+  a domain guide is `docs/<domain>/<page>.md`, and API truth is the services
+  pages on the docs site, not the platform repository's `AGENTS.md`.
+
 ## [1.0.3] - 2026-12-25
 
 - Records are typed `adr`, `rfc` and `research` in the docs repository's

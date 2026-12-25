@@ -7,7 +7,7 @@ Use when changing handlers, logic or configuration in a Go service repo or in `p
 3. Write a test for the intended behaviour and confirm it fails for the expected reason before implementing the change (**principle-tests-first**).
 4. Put plumbing shared across services in `pkg` (**principle-platform-owns-shared**).
 5. Implement the change and confirm the failing test now passes.
-6. If the API changes, update the service contract in homelab `docs/services/api/<service>.md` in the same change set.
+6. If the API changes, update the service contract, `docs/services/api/<service>.md` in the docs repository, in the same change set.
 7. Before opening the PR, run `GOTOOLCHAIN=auto go build ./... && go test -race ./...` and golangci-lint. Check that new-code coverage meets the Sonar gate of at least 80% (**principle-green-before-done**). Finish **go-testing**. If the change added comments, run **no-comments**.
 8. Finish with the Ship runbook (`runbooks/ship.md`).
 

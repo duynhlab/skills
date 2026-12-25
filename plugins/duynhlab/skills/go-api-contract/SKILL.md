@@ -11,10 +11,13 @@ tests that demonstrate compliance.
 
 ## Where the facts live
 
-- Homelab `docs/services/api/<service>.md` is the canonical service contract.
-- Homelab `docs/services/communication.md` owns the shared API rules.
-- Homelab `docs/services/README.md` § Resolving a mismatch owns the procedure
-  for disagreements between code and contract.
+- The service's API page is the canonical service contract:
+  `docs/services/api/<service>.md` in the docs repository, read at
+  `https://knowledge-base.duyne.workers.dev/docs/services/api/<service>/`.
+- [services/communication](https://knowledge-base.duyne.workers.dev/docs/services/communication/)
+  owns the shared API rules.
+- [services § Resolving a mismatch](https://knowledge-base.duyne.workers.dev/docs/services/#resolving-a-mismatch)
+  owns the procedure for disagreements between code and contract.
 - `pkg/proto` owns protobuf definitions and the breaking-change check.
 - Homelab manifests own edge-gateway routes, NetworkPolicy and JWT rules.
 - The service's `internal/web/v1/` and `internal/grpc/v1/` show the
