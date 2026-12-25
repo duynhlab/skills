@@ -10,7 +10,7 @@ description: >-
   recording that a design was accepted. Not for bug fixes, cleanups, dependency
   bumps, or narrow documentation corrections — those ship in a focused PR.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Homelab proposals (RFC / ADR)
@@ -81,6 +81,7 @@ Copy the templates; do not reinvent their headings here.
 
 - RFC: `RFC-0000/` (`docs/decisions/rfc/RFC-0000/`) (`research.md` + README v3).
 - ADR: `ADR-0000-template/` (`docs/decisions/adr/ADR-0000-template/`) (template v2), one decision per file.
+- Records are typed `adr`, `rfc` and `research` in `knowledge/page-types.json`, the file that types every page, and they keep their own shape: these templates, not the sections of a guide type.
 
 A few status facts that an agent trips on, each owned in full by `docs/decisions/`:
 

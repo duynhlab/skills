@@ -1,6 +1,6 @@
 {
   "name": "duynhlab",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "platform-mode routes every task to a runbook and applies evidence-first principles across GitOps, Kind, the local stack, releases and the Go services.",
   "author": {
     "name": "duynhlab",

@@ -6,7 +6,7 @@ clear, natural platform documentation, not a generic rewrite.
 ## Preserve intent
 
 - Preserve the supported meaning, facts, nuance and necessary uncertainty.
-- Keep established homelab terms even when a synonym would add variety.
+- Keep established platform terms even when a synonym would add variety.
 - Leave strong sentences alone. Make the minimum effective edit.
 - Keep useful detail instead of replacing it with a broad summary.
 - Do not invent examples, measurements, sources, opinions or implementation

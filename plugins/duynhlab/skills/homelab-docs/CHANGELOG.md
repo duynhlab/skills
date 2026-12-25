@@ -1,10 +1,38 @@
 # homelab-docs changelog
 
 The skill's version is `metadata.version` in [SKILL.md](SKILL.md); the rules
-for bumping it are in AGENTS.md § Skill versioning.
+for bumping it are in the platform repository's AGENTS.md § Skill versioning.
 Newest first.
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-25
+
+- The skill follows the page standard of the docs repository and links it
+  instead of restating it: the
+  [docs conventions page](https://knowledge-base.duyne.workers.dev/docs/conventions/)
+  owns the page types, the start of a page, the writing rules, the
+  independence from the platform repository, the `verified` marker and the
+  glossary. `knowledge/page-types.json` is the source of the section lists.
+- New mode and reference, `references/legacy-rewrite.md`: rewrite a legacy
+  page to the standard without a change of facts (keep every code block,
+  command, number and link target, set `verified: ""`, list doubts as open
+  questions in the pull request), update the page's entry in
+  `knowledge/shape-baseline.json`, and mark a page verified.
+- `references/page-shapes.md` is now `references/page-types.md`: pick the
+  type from the reader's question, copy the template, and split a page that
+  mixes two types. The house shape and the Diátaxis table are gone.
+- `references/conventions.md` keeps only what the standard does not state:
+  planned and deployed labels, the status keys, anchors, alert runbooks,
+  history and evidence, manifest comments and the diagram workflow. Its
+  `#diagram-workflow` anchor is unchanged.
+- Removed what the standard replaced: the old frontmatter keys, relative
+  links that leave `docs/`, GitHub alert callouts, the `References` section,
+  HTML example markers on a page, and `make docs-check`. Finish the change
+  runs `npm run docs:check`, the baseline update and
+  `npm run docs:shape -- --all`.
+- The pages live in the docs repository. The platform repository is
+  `homelab`.
 
 ## [1.5.1] - 2026-12-24
 
