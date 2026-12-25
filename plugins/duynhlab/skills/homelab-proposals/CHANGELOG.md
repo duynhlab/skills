@@ -6,6 +6,11 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-25
+
+- Records are typed `adr`, `rfc` and `research` in the docs repository's
+  `knowledge/page-types.json` and keep the shape of their own templates.
+
 ## [1.0.2] - 2026-12-24
 
 - Follow the refiled docs: design records are under `docs/decisions/`

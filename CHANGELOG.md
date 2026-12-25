@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.14.0] - Unreleased
+
+### Changed
+
+- `homelab-docs` 1.6.0 follows the page standard of the docs repository and
+  links it instead of restating it: the
+  [docs conventions page](https://knowledge-base.duyne.workers.dev/docs/conventions/)
+  owns the page types, their sections and the writing rules, and the skill
+  keeps the procedure. `references/page-shapes.md` is now
+  `references/page-types.md`.
+- `homelab-proposals` 1.0.3: records are typed `adr`, `rfc` and `research`
+  in the same types file and keep their own shape.
+
+### Added
+
+- `homelab-docs`: `references/legacy-rewrite.md`, the mode that rewrites a
+  legacy page to the standard without a change of facts, updates the shape
+  baseline and marks a page verified.
+
+### Removed
+
+- `homelab-docs`: the house shape, the old frontmatter keys, relative links
+  that leave `docs/`, GitHub alert callouts and the `References` section.
+
 ## [0.13.0] - Unreleased
 
 ### Added
