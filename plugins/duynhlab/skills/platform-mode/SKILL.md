@@ -110,7 +110,8 @@ Skills at `../<name>/SKILL.md`. Read the one the task names before planning or a
 - **go-testing**: writing tests; the gauntlet before any Go PR.
 - **go-telemetry**: a log, metric, span, event or label changes.
 - **pkg-release**: changing or releasing a `pkg` module, bumping it in services.
-- **homelab-docs**: writing, editing or reviewing a page under `docs/`.
+- **homelab-docs**: writing, editing or reviewing a page under `docs/` in
+  the docs repository.
 - **homelab-proposals**: an RFC or ADR, from research to closing; delegates
   research to the `proposals-researcher` agent.
 - **homelab-drawio**: a Draw.io diagram, from a typed model to the exports.

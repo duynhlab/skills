@@ -6,6 +6,13 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-25
+
+- Says where things live now: diagrams sit in the docs repository under
+  `docs/<domain>/diagrams/`, the manifests in the platform repository
+  (`homelab`), and the API source of truth is the services pages on the
+  docs site.
+
 ## [1.4.0] - 2026-12-24
 
 - `status: reference` for nodes and edges: not deployed, and the design is

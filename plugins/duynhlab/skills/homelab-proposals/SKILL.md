@@ -10,19 +10,20 @@ description: >-
   recording that a design was accepted. Not for bug fixes, cleanups, dependency
   bumps, or narrow documentation corrections — those ship in a focused PR.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Homelab proposals (RFC / ADR)
 
 Pick the one artifact it is legal to write next, open the file that owns that
 step, and stop at that file's own gate. The lifecycle itself lives in
-`docs/decisions/` — this skill routes, it does not
+`docs/decisions/` in the docs repository. This skill routes, it does not
 restate the process, because a second copy of a checklist drifts from the one
 reviewers actually enforce.
 
 Read [AGENTS.md § Working in this repo](https://github.com/duynhlab/homelab/blob/main/AGENTS.md#working-in-this-repo)
-first for repo scope, the gate for each kind of change, and API truth. That
+first for repo scope and the gate for each kind of change. API truth is the
+[services pages](https://knowledge-base.duyne.workers.dev/docs/services/). That
 section decides *whether* a change needs a design record; this skill decides
 *which* proposal file to write once it does.
 
@@ -41,7 +42,7 @@ linked file, and do what that file's gate requires before moving down.
 | No RFC folder | Owner approves the number (`max + 1`, no backfill), then copy `research.md` only and add an index row at `researching`; the sub-agent below fills the file | `rfc/README.md` (`docs/decisions/rfc/README.md`) § Process step 1 |
 | Only `research.md`, status `researching` | Delegate to the [`proposals-researcher`](../../agents/proposals-researcher.md) sub-agent (see [Delegate research](#delegate-research)); review its report, keep the index row, get owner **ready for RFC** before copying `README.md` | `RFC-0000/research.md` (`docs/decisions/rfc/RFC-0000/research.md`) + its review gate (`docs/decisions/rfc/RFC-0000/research.md`) |
 | `README.md` at `provisional` | Fill the RFC from research (do not re-teach the mechanism); split independent decisions into one ADR each at `Proposed` | `RFC-0000/README.md` (`docs/decisions/rfc/RFC-0000/README.md`) + `adr/README.md` (`docs/decisions/adr/README.md`) § Process |
-| RFC filled, owner wants an area guide | Optional domain doc `docs/<area>/<topic>/README.md` distilled from research; write it with [homelab-docs](../homelab-docs/SKILL.md) and link it from the RFC | `rfc/README.md` (`docs/decisions/rfc/README.md`) § Process step 4 |
+| RFC filled, owner wants an area guide | Optional domain guide `docs/<domain>/<page>.md` (`docs/<domain>/<technology>/<page>.md` when the domain has several technologies) distilled from research; write it with [homelab-docs](../homelab-docs/SKILL.md) and link it from the RFC | `rfc/README.md` (`docs/decisions/rfc/README.md`) § Process step 4 |
 | RFC approved | Move RFC and its ADRs to `Accepted`, Adoption `Not started`; link an initiative or independent ADR tracker with verifiable task outcomes | `adr/README.md` (`docs/decisions/adr/README.md`) + [`.github/ISSUE_TEMPLATE/adr-tracking.yml`](https://github.com/duynhlab/homelab/blob/main/.github/ISSUE_TEMPLATE/adr-tracking.yml) |
 | ADR `Accepted`, work landing | Append-only edits only; log unsettled tradeoffs on the tracking issue, not in the ADR | `adr/README.md` (`docs/decisions/adr/README.md`) § Append-only rules + § Working log |
 | Small, clear, few alternatives | Skip the RFC; write one standalone ADR | `adr/README.md` (`docs/decisions/adr/README.md`) § When to create an ADR |
@@ -69,7 +70,7 @@ the PR and the owner's **ready for RFC**; it never runs `git`.
 
 ## Track delivery
 
-Use work tracking (`docs/platform/work-tracking.md`) when selecting an
+Use [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/) when selecting an
 initiative, creating tasks, deferring work, or closing adoption. Several ADRs can
 share one initiative. Keep accepted decision text intact; update adoption evidence
 and link the tracker for current remaining work. Compare record metadata with its index entry after
@@ -93,8 +94,9 @@ A few status facts that an agent trips on, each owned in full by `docs/decisions
 - Legacy index rows still reading `implementable` mean `Accepted`; do not
   bulk-rename live folders.
 - `docs/services/` sync happens when Adoption is `Complete` (or the RFC is
-  `implemented`) — the RFC process step says when, and the implementer syncs it
-  (AGENTS.md § Working in this repo, API truth).
+  `implemented`). The RFC process step says when, and the implementer syncs
+  the [services pages](https://knowledge-base.duyne.workers.dev/docs/services/),
+  the API truth, in the docs repository.
 
 ## Stay out of the wrong workflow
 
@@ -103,5 +105,5 @@ number — that is an investigation, not a proposal yet.
 
 The generic `documentation-and-adrs` and `spec-driven-development` skills default
 to `docs/decisions/` too, with their own layout and templates, and their
-status vocabulary and owner gates do not match this repo. When a homelab design
+status vocabulary and owner gates do not match the docs repository. When a homelab design
 record is the goal, this skill's `adr/` and `rfc/` folders and templates win.

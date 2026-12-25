@@ -1,16 +1,16 @@
 ---
 name: homelab-drawio
 description: >-
-  Author, edit, and export Draw.io (`.drawio`) architecture diagrams in the
-  homelab repo: plan the diagram as a YAML IR, generate a top-down `.drawio`
+  Author, edit, and export Draw.io (`.drawio`) architecture diagrams of the
+  homelab platform: plan the diagram as a YAML IR, generate a top-down `.drawio`
   (or a sequence view of one scenario) in the house style with curated logos,
   run the quality gates, and export SVG/PNG. Use whenever the request names Draw.io / diagrams.net / a `.drawio`
   file, asks to edit an existing `.drawio`, or asks to export/re-render one.
-  Mermaid stays the default for diagrams in this repo (AGENTS.md); reach for
+  Mermaid stays the default for diagrams in the platform's docs; reach for
   this skill only when Draw.io is asked for by name or a `.drawio` already
   exists. For a plain Mermaid diagram, do NOT use this skill.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # homelab-drawio
@@ -31,11 +31,15 @@ and a band per phase of the scenario
 
 `scripts/validate.py` then runs the quality gates.
 
+The diagrams live in the docs repository beside the pages they illustrate,
+under `docs/<domain>/diagrams/`. The platform repository (`homelab`) holds
+the manifests a diagram is checked against.
+
 Everything a step here *requires* is in this directory, plus the `drawio` CLI
 and Graphviz `dot`. Nothing in the workflow depends on another skill being
 installed.
 
-**Mermaid is the repo default** ([diagram workflow](../homelab-docs/references/conventions.md#diagram-workflow)).
+**Mermaid is the docs default** ([diagram workflow](../homelab-docs/references/conventions.md#diagram-workflow)).
 Draw.io earns its extra weight only in two cases:
 - a large multi-domain overview;
 - an editable source someone will hand-tune.
@@ -55,11 +59,12 @@ scenario whose tiers, phases or product logos carry meaning. Branches (`alt`,
    Pick one level of abstraction, L0–L5. The same file's primary/supporting
    split decides what goes in. A diagram that answers two questions is two
    diagrams.
-2. **Verify deployed reality.** A diagram is an executable summary of the repo,
-   not decoration.
-   - Cross-check every box and edge against the manifests and
-     `docs/services/` (`docs/services/README.md`), the API source of truth (see
-     [AGENTS.md § Working in this repo](https://github.com/duynhlab/homelab/blob/main/AGENTS.md#working-in-this-repo)).
+2. **Verify deployed reality.** A diagram is an executable summary of the
+   platform, not decoration.
+   - Cross-check every box and edge against the manifests in the platform
+     repository (`homelab`) and the
+     [services pages](https://knowledge-base.duyne.workers.dev/docs/services/),
+     the API source of truth.
    - [`references/domains.md`](references/domains.md) says, per area, where to
      look and what is easy to get wrong.
    - Anything not deployed takes the status of its design record (the
@@ -206,6 +211,6 @@ skill-creator format; they are a judgement aid, not a gate.
   hostname comes from the manifests, not from how such platforms usually look.
 - **Commit messages, branch names and PR text** follow the duynhlab plugin's
   `git-pr` skill. Run `npm run build && npm test` before every push
-  (AGENTS.md). Commit the
+  (the docs repository's `AGENTS.md`). Commit the
   IR, the `.drawio` and its exports together. A source edit without a re-export
   ships a stale picture.
