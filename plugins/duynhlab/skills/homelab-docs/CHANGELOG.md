@@ -6,6 +6,10 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-30
+
+- The `how-to` example is a page that is still on the docs site.
+
 ## [1.6.0] - 2026-12-25
 
 - The skill follows the page standard of the docs repository and links it

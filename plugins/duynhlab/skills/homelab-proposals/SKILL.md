@@ -10,7 +10,7 @@ description: >-
   recording that a design was accepted. Not for bug fixes, cleanups, dependency
   bumps, or narrow documentation corrections — those ship in a focused PR.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Homelab proposals (RFC / ADR)
@@ -70,7 +70,7 @@ the PR and the owner's **ready for RFC**; it never runs `git`.
 
 ## Track delivery
 
-Use [work tracking](https://knowledge-base.duyne.workers.dev/docs/platform/work-tracking/) when selecting an
+Use [work tracking](https://github.com/duynhlab/homelab/blob/main/docs/operations/work-tracking.md) when selecting an
 initiative, creating tasks, deferring work, or closing adoption. Several ADRs can
 share one initiative. Keep accepted decision text intact; update adoption evidence
 and link the tracker for current remaining work. Compare record metadata with its index entry after

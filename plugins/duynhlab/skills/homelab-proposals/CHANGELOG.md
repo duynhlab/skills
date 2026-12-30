@@ -6,6 +6,10 @@ Newest first.
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-30
+
+- Work tracking is linked in `homelab`, where it moved from the docs site.
+
 ## [1.0.4] - 2026-12-25
 
 - Says where things live now: `docs/decisions/` is in the docs repository,

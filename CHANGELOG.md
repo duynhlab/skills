@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.2] - Unreleased
+
+### Fixed
+
+- The Kind E2E audit and work tracking are linked in `homelab`
+  (`docs/operations/`), where they moved from the docs site: `platform-mode`
+  runbook `kind-bringup` and `homelab-proposals` 1.0.5. `homelab-docs` 1.6.1
+  names a `how-to` example that is still on the site.
+
 ## [0.14.1] - Unreleased
 
 ### Fixed

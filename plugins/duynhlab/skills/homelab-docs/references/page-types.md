@@ -62,7 +62,7 @@ Model pages on the site:
 | Type | Model |
 |---|---|
 | `explanation` | [NetworkPolicies](https://knowledge-base.duyne.workers.dev/docs/networking/network-policies/) |
-| `how-to` | [Run the k6 checks](https://knowledge-base.duyne.workers.dev/docs/reliability/k6-run/) |
+| `how-to` | [Instrument a Go service](https://knowledge-base.duyne.workers.dev/docs/observability/instrumentation/implement-in-go/) |
 | `reference` | [Policy catalog](https://knowledge-base.duyne.workers.dev/docs/security/policy-catalog/) |
 
 ## Split a page that mixes two types
