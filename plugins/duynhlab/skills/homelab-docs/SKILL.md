@@ -8,7 +8,7 @@ description: >-
   page clearer, shorter, or less AI-sounding, while verifying every claim
   against the manifests, the running cluster, and the owning record.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
 ---
 
 # Homelab docs
